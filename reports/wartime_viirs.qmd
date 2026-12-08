@@ -1,0 +1,452 @@
+# VIIRS NTL Pre- and Post- Wartime Conflict"
+
+#### Load libraries.
+
+```{r}
+# Import libraries
+library(here)
+library(lubridate)
+library(tidyverse)
+library(geomtextpath)
+library(broom)
+library(knitr)
+library(kableExtra)
+library(stars)
+```
+
+#### Import data for cities
+
+Countries of interest: Ukraine, Palestine 
+
+Countries for control: Romania, Israel
+
+```{r}
+# Define cities in interest areas and control areas
+# Three biggest cities in Ukraine (interest area) and Romania (control area)
+ukraine <- c('Kiev', 'Kharkiv', 'Odesa')
+romania <- c('Bucharest', 'Cluj-Napoca', 'Iasi')
+
+# Three biggest cities in Palestine (interest area) and Israel (control area)
+palestine <- c('Ghazzah', 'Hebron', 'Nabulus')
+israel <- c('Jerusalem', 'Tel Aviv-Yafo', 'Haifa')
+
+# Load data
+urban_areas <- st_read(here("data", "World_Urban_Areas")) |> 
+    filter(Name %in% c(ukraine, romania, palestine, israel)) |> 
+    st_transform("EPSG:4326")
+```
+
+```{r}
+# Import the NTL CSVs
+
+# Get a list of all CSV file paths in the folder
+data_dir <- here("data", "ukr_pal_ntl")
+
+ukr_files <- list.files(
+    path = data_dir, 
+    pattern = "UKR.*\\.csv$", 
+    full.names = TRUE)
+
+pal_files <- list.files(
+    path = data_dir, 
+    pattern = "PAL.*\\.csv$", 
+    full.names = TRUE)
+```
+
+Setting up dataframes for data analysis.
+
+```{r}
+# Read and bind them into one dataframe
+ukr_ntl <- read_csv(ukr_files) |> 
+    rename(
+        `Average Radiance` = avg_rad,
+        `Cloud Cover` = cf_cvg
+        ) |> 
+    mutate(
+        `Average Radiance` = na_if(`Average Radiance`, 0),
+        Month = as.integer(month(Date)),
+        `Regional Average` = mean(`Average Radiance`, na.rm = TRUE),
+        Anomaly = (`Regional Average` - `Average Radiance`),
+        Country = NA,
+        Season = NA,
+        Conflict = NA
+        )
+
+pal_ntl <- read_csv(pal_files) |> 
+    rename(
+        `Average Radiance` = avg_rad,
+        `Cloud Cover` = cf_cvg
+        ) |> 
+    mutate(
+        `Average Radiance` = na_if(`Average Radiance`, 0),
+        Month = as.integer(month(Date)),
+        `Regional Average` = mean(`Average Radiance`),
+        Anomaly = (`Regional Average` - `Average Radiance`),
+        Country = NA,
+        Season = NA,
+        Conflict = NA
+        )
+```
+
+If/else statements to assign Country, Season, and Pre/Post-Conflict values.
+
+```{r}
+## Ukraine and Romania
+
+for (i in seq_len(nrow(ukr_ntl))) {
+  city <- ukr_ntl$City[i]
+  
+  if (city %in% ukraine) {
+    ukr_ntl$Country[i] <- "Ukraine"
+  } else if (city %in% romania) {
+    ukr_ntl$Country[i] <- "Romania"
+  }
+}
+
+for (i in seq_len(nrow(ukr_ntl))) {
+  month <- ukr_ntl$Month[i]
+  
+  if (month %in% c(11:12, 1:3)) { # "Fall back" end of October
+    ukr_ntl$Season[i] <- "Winter"
+  } else if (month %in% 4:10) { # Spring forward end of March
+    ukr_ntl$Season[i] <- "Summer"
+  }
+}
+
+for (i in seq_len(nrow(ukr_ntl))) {
+  date <- ukr_ntl$Date[i]
+  
+  if (date <= "2022-02-24") {
+    ukr_ntl$Conflict[i] <- "Pre-Conflict"
+  } else if (date > "2022-02-24") {
+    ukr_ntl$Conflict[i] <- "Post-Conflict"
+  }
+}
+```
+
+```{r}
+# Palestine and Israel
+for (i in seq_len(nrow(pal_ntl))) {
+  city <- pal_ntl$City[i]
+  
+  if (city %in% palestine) {
+    pal_ntl$Country[i] <- "Palestine"
+  } else if (city %in% israel) {
+    pal_ntl$Country[i] <- "Israel"
+  }
+}
+
+for (i in seq_len(nrow(pal_ntl))) {
+  month <- pal_ntl$Month[i]
+  
+  if (month %in% c(11:12, 1:3)) { # "Fall back" end of October
+    pal_ntl$Season[i] <- "Winter"
+  } else if (month %in% 4:10) { # Spring forward end of March
+    pal_ntl$Season[i] <- "Summer"
+  }
+}
+
+for (i in seq_len(nrow(ukr_ntl))) {
+  date <- pal_ntl$Date[i]
+  
+  if (date <= "2023-10-07") {
+    pal_ntl$Conflict[i] <- "Pre-Conflict"
+  } else if (date > "2023-10-07") {
+    pal_ntl$Conflict[i] <- "Post-Conflict"
+  }
+}
+```
+
+Set theme and palettes for visualization.
+
+```{r}
+source('R/my_theme.R')
+set_theme(my_theme())
+```
+
+Color palettes by country.
+
+```{r}
+# Color palette
+ukr_colors <- c(
+  # Ukraine
+  "Kharkiv" = "#E9C46A", # # Saffron
+  "Kiev" = "#F4A261", # Sandy Brown
+  "Odesa" = "#E76F51", # Burnt Sienna
+  # Romania
+  "Iasi" = "#134943", # Dark Teal
+  "Cluj-Napoca" = "#2a7b9d", # Blue
+  "Bucharest"   = "#2A9D8F", # Teal
+)
+
+pal_colors <- c(
+  # Palestine
+  "Ghazzah" = "#E9C46A", # Saffron
+  "Hebron" = "#F4A261", # Sandy Brown
+  "Nabulus" = "#E76F51", # Burnt Sienna
+  # Israel
+  "Jerusalem" = "#134943", # Dark Teal
+  "Tel Aviv-Yafo" = "#2a7b9d", # Blue
+  "Haifa"   = "#2A9D8F" # Teal
+)
+```
+
+Plot VIIRS over time in Ukraine and Romania. Draw line at Feb 24, 2021.
+
+```{r}
+# Radiance Over Time
+ggplot(
+  ukr_ntl,
+  aes(
+    x = Date,
+    y = `Average Radiance`,
+    color = City
+  )
+) +
+  geom_line() +
+  scale_color_manual(values = ukr_colors) +
+  geom_vline(
+    xintercept = ymd(20220224),
+    color = "black",
+    linetype = 'dashed') +
+  labs(
+    title = "VIIRS Radiance Over Time",
+    x = "Time",
+    y = "Monthly Radiance"
+  )
+```
+
+Plot VIIRS over time in Palestine and Isreal. Draw line at Oct 7, 2022.
+
+```{r}
+ggplot(
+  pal_ntl,
+  aes(
+    x = Date,
+    y = `Average Radiance`,
+    color = City
+  )
+) +
+  geom_line() +
+  scale_color_manual(values = pal_colors) +
+  geom_vline(
+    xintercept = ymd(20231007),
+    color = "black",
+    linetype = 'dashed') +
+  labs(
+    title = "VIIRS Radiance Over Time",
+    x = "Time",
+    y = "Monthly Radiance"
+  )
+```
+
+# Multivariate, Categorical Regression Analysis
+
+## Question: Is there a difference in VIIRS NTL Radiance before and after wartime conflict?
+
+$$\begin{aligned}
+\text{VIIRS NTL(Rad)} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Country} + \beta_3 \text{Conflict} \times \text{Country} + \varepsilon
+\end{aligned}$$
+
+$\text{Conflict} = 1, \text{ if Post-Conflict, otherwise }0.$
+
+$\text{Country} = 1, \text{ if Israel or Romania, otherwise }0.$
+
+| Category | Estimate Parameters |
+|------------------------------------|------------------------------------|
+| Pre-Conflict, Reference Country (Intercept) | $\beta_0$ |
+| Pre-Conflict, Control Country | $\beta_0 + \beta_2$ |
+| Post-Conflict, Reference Country | $\beta_0 + \beta_1$ |
+| Post-Conflict, Control Country | $\beta_0 + \beta_1 + \beta_2 + \beta_3$ |
+
+### Palestine vs Israel
+
+```{r}
+# Set the reference levels
+pal_ntl$Country <- relevel(as.factor(pal_ntl$Country), ref = "Palestine")
+
+pal_ntl$Conflict <- relevel(as.factor(pal_ntl$Conflict), ref = "Pre-Conflict")
+
+# Fit regression model
+viirs_pal_lm <- lm(`Average Radiance` ~ Conflict * Country, data = pal_ntl)
+pal_summary <- summary(viirs_pal_lm)
+
+tidy(viirs_pal_lm, conf.int = FALSE) |> 
+  kable(
+    digits = 3,
+    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value"),
+    caption = "Multivariate Regression of NTL in Palestine and Israel"
+  )
+```
+
+| Term | Parameter | Meaning |
+|----------------|----------------|----------------------------------------|
+| `(Intercept)` | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
+| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Palestine Pre/Post-Conflict |
+| `CountryIsrael` | $\beta_2$ | Difference in NTL between Palestine and Israel Pre-Conflict |
+| `ConflictPost-Conflict:CountryIsrael` | $\beta_3$ | Difference in NTL between Palestine and Israel Post-Conflict |
+
+### Ukraine vs Romania
+
+```{r}
+# Set the reference levels
+ukr_ntl$Country <- relevel(as.factor(ukr_ntl$Country), ref = "Ukraine")
+
+ukr_ntl$Conflict <- relevel(as.factor(ukr_ntl$Conflict), ref = "Pre-Conflict")
+
+# Fit regression model
+viirs_ukr_lm <- lm(`Average Radiance` ~ Conflict * Country, data = ukr_ntl)
+summary(viirs_ukr_lm)
+
+tidy(viirs_ukr_lm, conf.int = FALSE) |> 
+  kable(
+    digits = 3,
+    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value"),
+    caption = "Multivariate Regression of NTL in Ukraine and Romania"
+  )
+```
+
+| Term | Parameter | Meaning |
+|----------------|----------------|----------------------------------------|
+| `(Intercept)` | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
+| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Ukraine Pre/Post-Conflict |
+| `CountryRomania` | $\beta_2$ | Difference in NTL between Ukraine and Romania Pre-Conflict |
+| `ConflictPost-Conflict:CountryRomania` | $\beta_3$ | Difference in NTL between Ukraine and Romania Post-Conflict |
+
+## **Question:** Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?
+
+$$\begin{aligned}
+\text{VIIRS NTL} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Conflict} \times \text{Country} + \beta_3 \text{Season} + \varepsilon
+\end{aligned}$$ $\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.$ $\text{Country} = 1, \text{ if Israel, otherwise }0.$ $\text{Season} = 1, \text{ if Winter, otherwise }0.$
+
+```{r}
+# Set the reference levels
+pal_ntl$Season <- relevel(as.factor(pal_ntl$Season), ref = "Summer")
+
+seasonal_pal_lm <- lm(`Average Radiance` ~ Conflict * Country + Season, data = pal_ntl)
+summary(seasonal_pal_lm)
+```
+
+```{r}
+# Set the reference levels
+ukr_ntl$Season <- relevel(as.factor(ukr_ntl$Season), ref = "Summer")
+
+seasonal_ukr_lm <- lm(`Average Radiance` ~ Conflict * Country + Season, data = ukr_ntl)
+summary(seasonal_ukr_lm)
+```
+
+ANOVA test on lm()'s.
+
+```{r}
+anova(viirs_pal_lm, seasonal_pal_lm) |>  
+  kable(
+    digits = 3,
+    caption = "ANOVA Test on Seasonal Significance in Palestine and Israel"
+    )
+```
+
+```{r}
+anova(viirs_ukr_lm, seasonal_ukr_lm) |>  
+  kable(
+    digits = 3,
+    caption = "ANOVA Test on Seasonal Significance in Ukraine and Romania"
+    )
+```
+
+## Visualize
+
+```{r}
+# Assign betas to plot
+beta_0 <- coef(viirs_pal_lm)["(Intercept)"]
+beta_1 <- coef(viirs_pal_lm)["ConflictPost-Conflict"]
+beta_2 <- coef(viirs_pal_lm)["CountryIsrael"]
+beta_3 <- coef(viirs_pal_lm)["ConflictPost-Conflict:CountryIsrael"]
+
+pre_ref <- beta_0
+pre_control <- beta_0 + beta_2
+post_ref <- beta_0 + beta_1
+post_control <- beta_0 + beta_1 + beta_2 + beta_3
+
+ggplot(
+  pal_ntl,
+  aes(
+    x = Conflict,
+    y = `Average Radiance`,
+    color = City
+  )
+) +
+  geom_boxplot() +
+  scale_color_manual(values = pal_colors) +
+  geom_texthline(
+    yintercept = pre_ref,
+    label = "Palestine Pre-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  geom_texthline(
+    yintercept = pre_control,
+    label = "Israel Pre-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  geom_texthline(
+    yintercept = post_ref,
+    label = "Palestine Post-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  geom_texthline(
+    yintercept = post_control,
+    label = "Israel Post-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  labs(
+    title = "VIIRS Radiance Over Time",
+    y = "Monthly Average Radiance"
+  )
+```
+
+```{r}
+# Assign betas to plot
+beta_0 <- coef(viirs_ukr_lm)["(Intercept)"]
+beta_1 <- coef(viirs_ukr_lm)["ConflictPost-Conflict"]
+beta_2 <- coef(viirs_ukr_lm)["CountryRomania"]
+beta_3 <- coef(viirs_ukr_lm)["ConflictPost-Conflict:CountryRomania"]
+
+pre_ref <- beta_0
+pre_control <- beta_0 + beta_2
+post_ref <- beta_0 + beta_1
+post_control <- beta_0 + beta_1 + beta_2 + beta_3
+
+ggplot(
+  ukr_ntl,
+  aes(
+    x = Conflict,
+    y = `Average Radiance`,
+    color = City
+  )
+) +
+  geom_boxplot() +
+  scale_color_manual(values = ukr_colors) +
+  geom_texthline(
+    yintercept = pre_ref,
+    label = "Ukraine Pre-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  geom_texthline(
+    yintercept = pre_control,
+    label = "Romania Pre-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  geom_texthline(
+    yintercept = post_ref,
+    label = "Ukraine Post-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  geom_texthline(
+    yintercept = post_control,
+    label = "Romania Post-Conflict",
+    color = "black",
+    linetype = 'dashed') +
+  labs(
+    title = "VIIRS Radiance Over Time",
+    y = "Monthly Average Radiance"
+  )
+```
