@@ -1,9 +1,21 @@
-# Blog Post
+---
+title: "Using VIIRS Nighttime Light (NTL) to Estimate Wartime Destruction"
+subtitle: "Focusing on twelve cities in Palestine, Ukraine, and their neighboring countries"
+author: "Kelly Morgan"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code" # Optional: custom text for the toggle button
+execute:
+  message: false
+  warning: false
+---
+
 ```{r}
 source('R/klk_theme.R')
 source('R/palettes.R')
 source('R/util.R')
-source('reports/wartime_viirs.R')
+source('output/wartime_viirs.R')
 set_theme(klk_theme())
 ```
 
@@ -12,9 +24,8 @@ set_theme(klk_theme())
 - [ ] The blog post provides context and background for the question
 - [ ] The data are explained using text and figures
 - [ ] The theorized causal relationships are described with a DAG
-    - 
 
-Plot VIIRS over time in Ukraine and Romania. Draw line at Feb 24, 2021.
+**Conflict began in Ukraine on Feb 24, 2021.**
 
 ```{r}
 # Radiance Over Time
@@ -33,13 +44,12 @@ ggplot(
     color = "black",
     linetype = 'dashed') +
   labs(
-    title = "VIIRS Radiance Over Time",
-    x = "Time",
-    y = "Monthly Radiance"
+    title = "Ukraine versus Romania",
+    y = "Monthly Average Radiance"
   )
 ```
 
-Plot VIIRS over time in Palestine and Isreal. Draw line at Oct 7, 2022.
+**Conflict began in Palestine on Oct 7, 2022.**
 
 ```{r}
 ggplot(
@@ -57,14 +67,17 @@ ggplot(
     color = "black",
     linetype = 'dashed') +
   labs(
-    title = "VIIRS Radiance Over Time",
-    x = "Time",
-    y = "Monthly Radiance"
+    title = "Palestine versus Israel",
+    y = "Monthly Average Radiance"
   )
 ```
 
 *Commentary*
+[
 
+
+
+]
 ```{mermaid}
 flowchart LR
 C{conflict} --> V{VIIRS}
@@ -79,19 +92,34 @@ season --> V{VIIRS}
 ```
 
 *Explanation*
-
+[
 - Conflict –\> Displacement –\> VIIRS: **Mediator**. Will not be included in the model.
 
 - Conflict –\> Infra. AND City –\> Infra: **Collider**. Will not be included in the model.
 
+
+
+
+]
 ### Statistical model (35%)
 
 - [ ] The statistical model is explained conceptually and using formal statistical notation
 - [ ] The choice of model is justified based on the characteristics of the data and model assumptions
 - [ ] Potential limitations of the model and data are considered
 
+### Inference (35%)
+
+- [ ] Hypotheses are stated in plain language and with visualizations
+- [ ] Model estimates are presented with appropriate uncertainty
+- [ ] A hypothesis is tested and the evidence is interpreted
+
 ## Question 1: Is there a difference in VIIRS NTL Radiance before and after wartime conflict?
 
+*Hypothesis:*[
+
+
+
+]
 $$\begin{aligned}
 \text{VIIRS NTL(Rad)} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Country} + \beta_3 \text{Conflict} \times \text{Country} + \varepsilon
 \end{aligned}$$
@@ -107,19 +135,15 @@ $\text{Country} = 1, \text{ if Israel or Romania, otherwise }0.$
 | Post-Conflict, Reference Country | $\beta_0 + \beta_1$ |
 | Post-Conflict, Control Country | $\beta_0 + \beta_1 + \beta_2 + \beta_3$ |
 
-### Question 2: Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?
-
-$$\begin{aligned}
-\text{VIIRS NTL} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Conflict} \times \text{Country} + \beta_3 \text{Season} + \varepsilon
-\end{aligned}$$ $\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.$ $\text{Country} = 1, \text{ if Israel, otherwise }0.$ $\text{Season} = 1, \text{ if Winter, otherwise }0.$
-
-### Inference (35%)
-
-- [ ] Hypotheses are stated in plain language and with visualizations
-- [ ] Model estimates are presented with appropriate uncertainty
-- [ ] A hypothesis is tested and the evidence is interpreted
-
 ## Palestine vs Israel
+
+| Term | Parameter | Estimate Meaning |
+|----------------|----------------|----------------------------------------|
+| `(Intercept)` | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
+| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Palestine Pre/Post-Conflict |
+| `CountryIsrael` | $\beta_2$ | Difference in NTL between Palestine and Israel Pre-Conflict |
+| `ConflictPost-Conflict:CountryIsrael` | $\beta_3$ | Difference in NTL between Palestine and Israel Post-Conflict |
+
 ```{r}
 tidy(viirs_pal_lm, conf.int = FALSE) |> 
   kable(
@@ -129,14 +153,15 @@ tidy(viirs_pal_lm, conf.int = FALSE) |>
   )
 ```
 
-| Term | Parameter | Meaning |
-|----------------|----------------|----------------------------------------|
-| `(Intercept)` | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
-| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Palestine Pre/Post-Conflict |
-| `CountryIsrael` | $\beta_2$ | Difference in NTL between Palestine and Israel Pre-Conflict |
-| `ConflictPost-Conflict:CountryIsrael` | $\beta_3$ | Difference in NTL between Palestine and Israel Post-Conflict |
-
 ## Ukraine vs Romania
+
+| Term | Parameter | Estimate Meaning |
+|----------------|----------------|----------------------------------------|
+| `(Intercept)` | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
+| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Ukraine Pre/Post-Conflict |
+| `CountryRomania` | $\beta_2$ | Difference in NTL between Ukraine and Romania Pre-Conflict |
+| `ConflictPost-Conflict:CountryRomania` | $\beta_3$ | Difference in NTL between Ukraine and Romania Post-Conflict |
+
 ```{r}
 tidy(viirs_ukr_lm, conf.int = FALSE) |> 
   kable(
@@ -146,14 +171,22 @@ tidy(viirs_ukr_lm, conf.int = FALSE) |>
   )
 ```
 
-| Term | Parameter | Meaning |
-|----------------|----------------|----------------------------------------|
-| `(Intercept)` | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
-| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Ukraine Pre/Post-Conflict |
-| `CountryRomania` | $\beta_2$ | Difference in NTL between Ukraine and Romania Pre-Conflict |
-| `ConflictPost-Conflict:CountryRomania` | $\beta_3$ | Difference in NTL between Ukraine and Romania Post-Conflict |
+*Interpretation*
+[
 
-## Testing Seasonal Significance
+
+
+
+
+
+]
+## Question 2: Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?
+
+*Hypothesis:* 
+
+$$\begin{aligned}
+\text{VIIRS NTL} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Conflict} \times \text{Country} + \beta_3 \text{Season} + \varepsilon
+\end{aligned}$$ $\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.$ $\text{Country} = 1, \text{ if Israel, otherwise }0.$ $\text{Season} = 1, \text{ if Winter, otherwise }0.$
 
 ```{r}
   kable(pal_anova,
@@ -168,7 +201,14 @@ kable(ukr_anova,
     caption = "ANOVA Test on Seasonal Significance in Ukraine and Romania"
     )
 ```
+*Interpretation* [
 
+
+
+
+
+
+]
 ## Final Visualizations
 
 ```{r}
