@@ -1,12 +1,11 @@
 #install.packages("ggplot2")
 library(ggplot2)
 library(tidyverse)
-source('R/my_palettes.R')
 
 ## My own asthetic
 ## Inspired by NYT and GMRI
 
-my_theme <- function() {
+klk_theme <- function() {
   theme_minimal(
     base_family = "Avenir Next",
   ) +
@@ -21,13 +20,13 @@ my_theme <- function() {
       plot.subtitle = element_text(
         size = 14,
         face = "italic",
-        color = med_green,
+        color = "#2A835F",
         margin = margin(b = 5),
         hjust = 0.5 #centered
       ),
       plot.caption = element_text(
         size = 10,
-        color = med_green,
+        color = "#2A835F",
         margin = margin(t = 15),
         hjust = 0.5
       ),
