@@ -16,7 +16,7 @@ pal_ntl$Country <- relevel(as.factor(pal_ntl$Country), ref = "Palestine")
 pal_ntl$Conflict <- relevel(as.factor(pal_ntl$Conflict), ref = "Pre-Conflict")
 
 # Fit regression model
-viirs_pal_lm <- lm(`Average Radiance` ~ Conflict * Country, data = pal_ntl)
+viirs_pal_lm <- lm(`Average Radiance` ~ Country / Conflict, data = pal_ntl)
 pal_summary <- summary(viirs_pal_lm)
 
 ### Ukraine vs Romania
@@ -27,7 +27,7 @@ ukr_ntl$Country <- relevel(as.factor(ukr_ntl$Country), ref = "Ukraine")
 ukr_ntl$Conflict <- relevel(as.factor(ukr_ntl$Conflict), ref = "Pre-Conflict")
 
 # Fit regression model
-viirs_ukr_lm <- lm(`Average Radiance` ~ Conflict * Country, data = ukr_ntl)
+viirs_ukr_lm <- lm(`Average Radiance` ~ Country / Conflict, data = ukr_ntl)
 summary(viirs_ukr_lm)
 
 ## **Question:** Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?
@@ -36,14 +36,14 @@ summary(viirs_ukr_lm)
 # Set the reference level
 pal_ntl$Season <- relevel(as.factor(pal_ntl$Season), ref = "Summer")
 
-seasonal_pal_lm <- lm(`Average Radiance` ~ Conflict * Country + Season, data = pal_ntl)
+seasonal_pal_lm <- lm(`Average Radiance` ~ Country / Conflict + Season, data = pal_ntl)
 summary(seasonal_pal_lm)
 
 ## Ukraine vs Romania
 # Set the reference level
 ukr_ntl$Season <- relevel(as.factor(ukr_ntl$Season), ref = "Summer")
 
-seasonal_ukr_lm <- lm(`Average Radiance` ~ Conflict * Country + Season, data = ukr_ntl)
+seasonal_ukr_lm <- lm(`Average Radiance` ~ Country / Conflict + Season, data = ukr_ntl)
 summary(seasonal_ukr_lm)
 
 # ANOVA test on lm()'s.

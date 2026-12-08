@@ -15,7 +15,7 @@ execute:
 source('R/klk_theme.R')
 source('R/palettes.R')
 source('R/util.R')
-source('output/wartime_viirs.R')
+source('wartime_viirs.R')
 set_theme(klk_theme())
 ```
 
@@ -44,8 +44,9 @@ ggplot(
     color = "black",
     linetype = 'dashed') +
   labs(
-    title = "Ukraine versus Romania",
-    y = "Monthly Average Radiance"
+    title = "Nightime Light (NTL) in Ukraine and Romania",
+    y = "Monthly Average Radiance",
+    x = NULL
   )
 ```
 
@@ -67,17 +68,17 @@ ggplot(
     color = "black",
     linetype = 'dashed') +
   labs(
-    title = "Palestine versus Israel",
-    y = "Monthly Average Radiance"
+    title = "Nightime Light (NTL) in Palestine and Israel",
+    y = "Monthly Average Radiance",
+    x = NULL
   )
 ```
 
 *Commentary*
-[
 
 
 
-]
+
 ```{mermaid}
 flowchart LR
 C{conflict} --> V{VIIRS}
@@ -92,7 +93,7 @@ season --> V{VIIRS}
 ```
 
 *Explanation*
-[
+ 
 - Conflict –\> Displacement –\> VIIRS: **Mediator**. Will not be included in the model.
 
 - Conflict –\> Infra. AND City –\> Infra: **Collider**. Will not be included in the model.
@@ -100,7 +101,6 @@ season --> V{VIIRS}
 
 
 
-]
 ### Statistical model (35%)
 
 - [ ] The statistical model is explained conceptually and using formal statistical notation
@@ -115,11 +115,11 @@ season --> V{VIIRS}
 
 ## Question 1: Is there a difference in VIIRS NTL Radiance before and after wartime conflict?
 
-*Hypothesis:*[
+*Hypothesis:*
 
 
 
-]
+
 $$\begin{aligned}
 \text{VIIRS NTL(Rad)} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Country} + \beta_3 \text{Conflict} \times \text{Country} + \varepsilon
 \end{aligned}$$
@@ -137,49 +137,49 @@ $\text{Country} = 1, \text{ if Israel or Romania, otherwise }0.$
 
 ## Palestine vs Israel
 
-| Term | Parameter | Estimate Meaning |
-|----------------|----------------|----------------------------------------|
-| `(Intercept)` | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
-| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Palestine Pre/Post-Conflict |
-| `CountryIsrael` | $\beta_2$ | Difference in NTL between Palestine and Israel Pre-Conflict |
-| `ConflictPost-Conflict:CountryIsrael` | $\beta_3$ | Difference in NTL between Palestine and Israel Post-Conflict |
-
 ```{r}
-tidy(viirs_pal_lm, conf.int = FALSE) |> 
+tidy(viirs_pal_lm, conf.int = TRUE) |> 
   kable(
-    digits = 3,
-    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value"),
+    digits = 4,
+    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value", "Low-CI", "High-CI"),
     caption = "Multivariate Regression of NTL in Palestine and Israel"
   )
 ```
 
-## Ukraine vs Romania
-
 | Term | Parameter | Estimate Meaning |
 |----------------|----------------|----------------------------------------|
-| `(Intercept)` | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
-| `ConflictPost-Conflict` | $\beta_1$ | Difference in NTL in Ukraine Pre/Post-Conflict |
-| `CountryRomania` | $\beta_2$ | Difference in NTL between Ukraine and Romania Pre-Conflict |
-| `ConflictPost-Conflict:CountryRomania` | $\beta_3$ | Difference in NTL between Ukraine and Romania Post-Conflict |
+| (Intercept) | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
+| CountryIsrael | $\beta_1$ | Expected NTL in Israel Pre-Conflict |
+| CountryPalestine:ConflictPost-Conflict | $\beta_2$ | Difference in NTL in Palestine Pre/Post-Conflict |
+| CountryIsrael:ConflictPost-Conflict  | $\beta_3$ | Difference in NTL in Israel Pre/Post-Conflict |
+
+## Ukraine vs Romania
 
 ```{r}
-tidy(viirs_ukr_lm, conf.int = FALSE) |> 
+tidy(viirs_ukr_lm, conf.int = TRUE) |> 
   kable(
     digits = 3,
-    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value"),
-    caption = "Multivariate Regression of NTL in Ukraine and Romania"
+    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value", "Low-CI", "High-CI"),
+    caption = "Multivariate Regression of NTL in Palestine and Israel"
   )
 ```
 
+| Term | Parameter | Estimate Meaning |
+|----------------|----------------|----------------------------------------|
+| (Intercept) | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
+| CountryRomania | $\beta_1$ | Expected NTL in Romania Pre-Conflict |
+| CountryUkraine:ConflictPost-Conflict | $\beta_2$ | Difference in NTL in Ukraine Pre/Post-Conflict |
+| CountryRomania:ConflictPost-Conflict  | $\beta_3$ | Difference in NTL in Romania Pre/Post-Conflict |
+
 *Interpretation*
-[
+ 
 
 
 
 
 
 
-]
+
 ## Question 2: Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?
 
 *Hypothesis:* 
@@ -189,39 +189,56 @@ $$\begin{aligned}
 \end{aligned}$$ $\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.$ $\text{Country} = 1, \text{ if Israel, otherwise }0.$ $\text{Season} = 1, \text{ if Winter, otherwise }0.$
 
 ```{r}
+tidy(seasonal_pal_lm, conf.int = TRUE) |> 
+  kable(
+    digits = 4,
+    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value", "Low-CI", "High-CI"),
+    caption = "Multivariate Regression of NTL in Palestine and Israel accounting for Seasonality"
+  )
+
   kable(pal_anova,
-    digits = 3,
+    digits = 4,
     caption = "ANOVA Test on Seasonal Significance in Palestine and Israel"
     )
 ```
 
 ```{r}
+tidy(seasonal_ukr_lm, conf.int = TRUE) |> 
+  kable(
+    digits = 4,
+    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value", "Low-CI", "High-CI"),
+    caption = "Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality"
+  )
+
 kable(ukr_anova,
     digits = 3,
     caption = "ANOVA Test on Seasonal Significance in Ukraine and Romania"
     )
 ```
-*Interpretation* [
+
+*Interpretation*  
 
 
 
 
 
 
-]
+
 ## Final Visualizations
 
 ```{r}
 # Assign betas to plot
-beta_0 <- coef(viirs_pal_lm)["(Intercept)"]
-beta_1 <- coef(viirs_pal_lm)["ConflictPost-Conflict"]
-beta_2 <- coef(viirs_pal_lm)["CountryIsrael"]
-beta_3 <- coef(viirs_pal_lm)["ConflictPost-Conflict:CountryIsrael"]
+pal_grid <- expand_grid(
+  Country = c("Palestine", "Israel"),
+  Conflict = c("Pre-Conflict", "Post-Conflict")
+)
+pal_pred <- pal_grid |>
+  mutate(`Average Radiance` = predict(viirs_pal_lm, newdata = pal_grid))
 
-pre_ref <- beta_0
-pre_control <- beta_0 + beta_2
-post_ref <- beta_0 + beta_1
-post_control <- beta_0 + beta_1 + beta_2 + beta_3
+pre_ref <- pal_pred$`Average Radiance`[1]
+pre_control <- pal_pred$`Average Radiance`[3]
+post_ref <- pal_pred$`Average Radiance`[2]
+post_control <- pal_pred$`Average Radiance`[4]
 
 ggplot(
   pal_ntl,
@@ -236,40 +253,51 @@ ggplot(
   geom_texthline(
     yintercept = pre_ref,
     label = "Palestine Pre-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 0) +
   geom_texthline(
     yintercept = pre_control,
     label = "Israel Pre-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 0) +
   geom_texthline(
     yintercept = post_ref,
     label = "Palestine Post-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    size = 4,
+    color = "#333333",
+    linetype = 'dashed',
+    hjust = 0) +
   geom_texthline(
     yintercept = post_control,
     label = "Israel Post-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 0) +
   labs(
     title = "VIIRS Radiance Over Time",
-    y = "Monthly Average Radiance"
+    y = "Monthly Average Radiance",
+    x = NULL
   )
 ```
 
 ```{r}
 # Assign betas to plot
-beta_0 <- coef(viirs_ukr_lm)["(Intercept)"]
-beta_1 <- coef(viirs_ukr_lm)["ConflictPost-Conflict"]
-beta_2 <- coef(viirs_ukr_lm)["CountryRomania"]
-beta_3 <- coef(viirs_ukr_lm)["ConflictPost-Conflict:CountryRomania"]
+ukr_grid <- expand_grid(
+  Country = c("Ukraine", "Romania"),
+  Conflict = c("Pre-Conflict", "Post-Conflict")
+)
+ukr_pred <- ukr_grid |>
+  mutate(`Average Radiance` = predict(viirs_ukr_lm, newdata = ukr_grid))
 
-pre_ref <- beta_0
-pre_control <- beta_0 + beta_2
-post_ref <- beta_0 + beta_1
-post_control <- beta_0 + beta_1 + beta_2 + beta_3
+pre_ref <- ukr_pred$`Average Radiance`[1]
+pre_control <- ukr_pred$`Average Radiance`[3]
+post_ref <- ukr_pred$`Average Radiance`[2]
+post_control <- ukr_pred$`Average Radiance`[4]
 
 ggplot(
   ukr_ntl,
@@ -284,26 +312,35 @@ ggplot(
   geom_texthline(
     yintercept = pre_ref,
     label = "Ukraine Pre-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 1) +
   geom_texthline(
     yintercept = pre_control,
     label = "Romania Pre-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 1) +
   geom_texthline(
     yintercept = post_ref,
     label = "Ukraine Post-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    size = 4,
+    color = "#333333",
+    linetype = 'dashed',
+    hjust = 1) +
   geom_texthline(
     yintercept = post_control,
     label = "Romania Post-Conflict",
-    color = "black",
-    linetype = 'dashed') +
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 1) +
   labs(
     title = "VIIRS Radiance Over Time",
-    y = "Monthly Average Radiance"
+    y = "Monthly Average Radiance",
+    x = NULL
   )
 ```
 

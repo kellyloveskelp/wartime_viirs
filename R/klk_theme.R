@@ -36,13 +36,13 @@ klk_theme <- function() {
         color = "#12544F", # light teal
       ),
       axis.text = element_text(
-        size = 10,
+        size = 12,
         face = "plain",
-        color = "#777777", # medium grey
+        color = "#12544F", # light teal
       ),
-      legend.position = "top",
+      legend.position = "right",
       legend.text = element_text(
-        size = 8,
+        size = 9,
         face = "plain",
         color = "#777777", # medium grey
       ),

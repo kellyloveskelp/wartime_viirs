@@ -250,8 +250,7 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 </div>
 </div>
 </div>
-<p><em>Commentary</em> [</p>
-<p>]</p>
+<p><em>Commentary</em></p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -273,11 +272,14 @@ season --&gt; V{VIIRS}
 </div>
 </div>
 </div>
-<p><em>Explanation</em> [ - Conflict –&gt; Displacement –&gt; VIIRS: <strong>Mediator</strong>. Will not be included in the model.</p>
+<p><em>Explanation</em></p>
 <ul>
-<li>Conflict –&gt; Infra. AND City –&gt; Infra: <strong>Collider</strong>. Will not be included in the model.</li>
+<li><p>Conflict –&gt; Displacement –&gt; VIIRS: <strong>Mediator</strong>. Will not be included in the model.</p></li>
+<li><p>Conflict –&gt; Infra. AND City –&gt; Infra: <strong>Collider</strong>. Will not be included in the model.</p></li>
 </ul>
-<p>] ### Statistical model (35%)</p>
+</section>
+<section id="statistical-model-35" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-model-35">Statistical model (35%)</h3>
 <ul class="task-list">
 <li><label><input type="checkbox">The statistical model is explained conceptually and using formal statistical notation</label></li>
 <li><label><input type="checkbox">The choice of model is justified based on the characteristics of the data and model assumptions</label></li>
@@ -294,8 +296,8 @@ season --&gt; V{VIIRS}
 </section>
 <section id="question-1-is-there-a-difference-in-viirs-ntl-radiance-before-and-after-wartime-conflict" class="level2">
 <h2 class="anchored" data-anchor-id="question-1-is-there-a-difference-in-viirs-ntl-radiance-before-and-after-wartime-conflict">Question 1: Is there a difference in VIIRS NTL Radiance before and after wartime conflict?</h2>
-<p><em>Hypothesis:</em>[</p>
-<p>] <span class="math display">\[\begin{aligned}
+<p><em>Hypothesis:</em></p>
+<p><span class="math display">\[\begin{aligned}
 \text{VIIRS NTL(Rad)} = \beta_0 &amp;+ \beta_1 \text{Conflict} + \beta_2 \text{Country} + \beta_3 \text{Conflict} \times \text{Country} + \varepsilon
 \end{aligned}\]</span></p>
 <p><span class="math inline">\(\text{Conflict} = 1, \text{ if Post-Conflict, otherwise }0.\)</span></p>
@@ -333,42 +335,6 @@ season --&gt; V{VIIRS}
 </section>
 <section id="palestine-vs-israel" class="level2">
 <h2 class="anchored" data-anchor-id="palestine-vs-israel">Palestine vs Israel</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 22%">
-<col style="width: 55%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Term</th>
-<th>Parameter</th>
-<th>Estimate Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>(Intercept)</code></td>
-<td><span class="math inline">\(\beta_0\)</span></td>
-<td>Expected NTL in Palestine Pre-Conflict</td>
-</tr>
-<tr class="even">
-<td><code>ConflictPost-Conflict</code></td>
-<td><span class="math inline">\(\beta_1\)</span></td>
-<td>Difference in NTL in Palestine Pre/Post-Conflict</td>
-</tr>
-<tr class="odd">
-<td><code>CountryIsrael</code></td>
-<td><span class="math inline">\(\beta_2\)</span></td>
-<td>Difference in NTL between Palestine and Israel Pre-Conflict</td>
-</tr>
-<tr class="even">
-<td><code>ConflictPost-Conflict:CountryIsrael</code></td>
-<td><span class="math inline">\(\beta_3\)</span></td>
-<td>Difference in NTL between Palestine and Israel Post-Conflict</td>
-</tr>
-</tbody>
-</table>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -431,9 +397,6 @@ season --&gt; V{VIIRS}
 </table>
 </div>
 </div>
-</section>
-<section id="ukraine-vs-romania" class="level2">
-<h2 class="anchored" data-anchor-id="ukraine-vs-romania">Ukraine vs Romania</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 22%">
@@ -451,25 +414,28 @@ season --&gt; V{VIIRS}
 <tr class="odd">
 <td><code>(Intercept)</code></td>
 <td><span class="math inline">\(\beta_0\)</span></td>
-<td>Expected NTL in Ukraine Pre-Conflict</td>
+<td>Expected NTL in Palestine Pre-Conflict</td>
 </tr>
 <tr class="even">
 <td><code>ConflictPost-Conflict</code></td>
 <td><span class="math inline">\(\beta_1\)</span></td>
-<td>Difference in NTL in Ukraine Pre/Post-Conflict</td>
+<td>Difference in NTL in Palestine Pre/Post-Conflict</td>
 </tr>
 <tr class="odd">
-<td><code>CountryRomania</code></td>
+<td><code>CountryIsrael</code></td>
 <td><span class="math inline">\(\beta_2\)</span></td>
-<td>Difference in NTL between Ukraine and Romania Pre-Conflict</td>
+<td>Difference in NTL between Palestine and Israel Pre-Conflict</td>
 </tr>
 <tr class="even">
-<td><code>ConflictPost-Conflict:CountryRomania</code></td>
+<td><code>ConflictPost-Conflict:CountryIsrael</code></td>
 <td><span class="math inline">\(\beta_3\)</span></td>
-<td>Difference in NTL between Ukraine and Romania Post-Conflict</td>
+<td>Difference in NTL between Palestine and Israel Post-Conflict</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="ukraine-vs-romania" class="level2">
+<h2 class="anchored" data-anchor-id="ukraine-vs-romania">Ukraine vs Romania</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -532,8 +498,46 @@ season --&gt; V{VIIRS}
 </table>
 </div>
 </div>
-<p><em>Interpretation</em> [</p>
-<p>] ## Question 2: Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Parameter</th>
+<th>Estimate Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>(Intercept)</code></td>
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td>Expected NTL in Ukraine Pre-Conflict</td>
+</tr>
+<tr class="even">
+<td><code>ConflictPost-Conflict</code></td>
+<td><span class="math inline">\(\beta_1\)</span></td>
+<td>Difference in NTL in Ukraine Pre/Post-Conflict</td>
+</tr>
+<tr class="odd">
+<td><code>CountryRomania</code></td>
+<td><span class="math inline">\(\beta_2\)</span></td>
+<td>Difference in NTL between Ukraine and Romania Pre-Conflict</td>
+</tr>
+<tr class="even">
+<td><code>ConflictPost-Conflict:CountryRomania</code></td>
+<td><span class="math inline">\(\beta_3\)</span></td>
+<td>Difference in NTL between Ukraine and Romania Post-Conflict</td>
+</tr>
+</tbody>
+</table>
+<p><em>Interpretation</em></p>
+</section>
+<section id="question-2-does-season-have-a-significant-effect-on-the-relationship-between-viirs-ntl-and-wartime-conflict" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-does-season-have-a-significant-effect-on-the-relationship-between-viirs-ntl-and-wartime-conflict">Question 2: Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?</h2>
 <p><em>Hypothesis:</em></p>
 <p><span class="math display">\[\begin{aligned}
 \text{VIIRS NTL} = \beta_0 &amp;+ \beta_1 \text{Conflict} + \beta_2 \text{Conflict} \times \text{Country} + \beta_3 \text{Season} + \varepsilon
@@ -622,8 +626,10 @@ season --&gt; V{VIIRS}
 </table>
 </div>
 </div>
-<p><em>Interpretation</em> [</p>
-<p>] ## Final Visualizations</p>
+<p><em>Interpretation</em></p>
+</section>
+<section id="final-visualizations" class="level2">
+<h2 class="anchored" data-anchor-id="final-visualizations">Final Visualizations</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
