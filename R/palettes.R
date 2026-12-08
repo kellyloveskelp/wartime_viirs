@@ -15,8 +15,8 @@ pal_colors <- c(
   "Ghazzah" = "#E9C46A", # Saffron
   "Hebron" = "#F4A261", # Sandy Brown
   "Nabulus" = "#E76F51", # Burnt Sienna
-  # Israel
-  "Jerusalem" = "#134943", # Dark Teal
-  "Tel Aviv-Yafo" = "#2a7b9d", # Blue
-  "Haifa"   = "#2A9D8F" # Teal
+  # Egypt
+  "Cairo" = "#134943", # Dark Teal
+  "Alexadria" = "#2a7b9d", # Blue
+  "Ismailia"   = "#2A9D8F" # Teal
 )

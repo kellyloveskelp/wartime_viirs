@@ -163,7 +163,7 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">'output/wartime_viirs.R'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">'wartime_viirs.R'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Reading layer `World_Urban_Areas' from data source 
@@ -207,9 +207,10 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Ukraine versus Romania"</span>,</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Nightime Light (NTL) in Ukraine and Romania"</span>,</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -238,9 +239,10 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Palestine versus Israel"</span>,</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Nightime Light (NTL) in Palestine and Israel"</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -338,10 +340,10 @@ season --&gt; V{VIIRS}
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(viirs_pal_lm, <span class="at">conf.int =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(viirs_pal_lm, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Palestine and Israel"</span></span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -349,11 +351,13 @@ season --&gt; V{VIIRS}
 <table class="caption-top table table-sm table-striped small">
 <caption>Multivariate Regression of NTL in Palestine and Israel</caption>
 <colgroup>
-<col style="width: 47%">
+<col style="width: 40%">
+<col style="width: 9%">
 <col style="width: 11%">
-<col style="width: 14%">
-<col style="width: 15%">
-<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 8%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -362,36 +366,46 @@ season --&gt; V{VIIRS}
 <th style="text-align: right;">Std. Error</th>
 <th style="text-align: right;">t-statistic</th>
 <th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Low-CI</th>
+<th style="text-align: right;">High-CI</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">45.855</td>
-<td style="text-align: right;">2.847</td>
-<td style="text-align: right;">16.106</td>
-<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">45.8545</td>
+<td style="text-align: right;">2.8470</td>
+<td style="text-align: right;">16.1060</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">40.2258</td>
+<td style="text-align: right;">51.4833</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">ConflictPost-Conflict</td>
-<td style="text-align: right;">-7.958</td>
-<td style="text-align: right;">4.026</td>
-<td style="text-align: right;">-1.977</td>
-<td style="text-align: right;">0.050</td>
+<td style="text-align: left;">CountryIsrael</td>
+<td style="text-align: right;">40.7703</td>
+<td style="text-align: right;">4.0263</td>
+<td style="text-align: right;">10.1259</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">32.8100</td>
+<td style="text-align: right;">48.7306</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">CountryIsrael</td>
-<td style="text-align: right;">40.770</td>
-<td style="text-align: right;">4.026</td>
-<td style="text-align: right;">10.126</td>
-<td style="text-align: right;">0.000</td>
+<td style="text-align: left;">CountryPalestine:ConflictPost-Conflict</td>
+<td style="text-align: right;">-7.9584</td>
+<td style="text-align: right;">4.0263</td>
+<td style="text-align: right;">-1.9766</td>
+<td style="text-align: right;">0.0501</td>
+<td style="text-align: right;">-15.9187</td>
+<td style="text-align: right;">0.0019</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">ConflictPost-Conflict:CountryIsrael</td>
-<td style="text-align: right;">11.604</td>
-<td style="text-align: right;">5.694</td>
-<td style="text-align: right;">2.038</td>
-<td style="text-align: right;">0.043</td>
+<td style="text-align: left;">CountryIsrael:ConflictPost-Conflict</td>
+<td style="text-align: right;">3.6457</td>
+<td style="text-align: right;">4.0263</td>
+<td style="text-align: right;">0.9055</td>
+<td style="text-align: right;">0.3668</td>
+<td style="text-align: right;">-4.3146</td>
+<td style="text-align: right;">11.6060</td>
 </tr>
 </tbody>
 </table>
@@ -412,24 +426,24 @@ season --&gt; V{VIIRS}
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>(Intercept)</code></td>
+<td>(Intercept)</td>
 <td><span class="math inline">\(\beta_0\)</span></td>
 <td>Expected NTL in Palestine Pre-Conflict</td>
 </tr>
 <tr class="even">
-<td><code>ConflictPost-Conflict</code></td>
+<td>CountryIsrael</td>
 <td><span class="math inline">\(\beta_1\)</span></td>
-<td>Difference in NTL in Palestine Pre/Post-Conflict</td>
+<td>Expected NTL in Israel Pre-Conflict</td>
 </tr>
 <tr class="odd">
-<td><code>CountryIsrael</code></td>
+<td>CountryPalestine:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_2\)</span></td>
-<td>Difference in NTL between Palestine and Israel Pre-Conflict</td>
+<td>Difference in NTL in Palestine Pre/Post-Conflict</td>
 </tr>
 <tr class="even">
-<td><code>ConflictPost-Conflict:CountryIsrael</code></td>
+<td>CountryIsrael:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_3\)</span></td>
-<td>Difference in NTL between Palestine and Israel Post-Conflict</td>
+<td>Difference in NTL in Israel Pre/Post-Conflict</td>
 </tr>
 </tbody>
 </table>
@@ -439,22 +453,24 @@ season --&gt; V{VIIRS}
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(viirs_ukr_lm, <span class="at">conf.int =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(viirs_ukr_lm, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>),</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Ukraine and Romania"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Palestine and Israel"</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Multivariate Regression of NTL in Ukraine and Romania</caption>
+<caption>Multivariate Regression of NTL in Palestine and Israel</caption>
 <colgroup>
-<col style="width: 48%">
+<col style="width: 39%">
+<col style="width: 9%">
 <col style="width: 11%">
-<col style="width: 14%">
-<col style="width: 15%">
-<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -463,6 +479,8 @@ season --&gt; V{VIIRS}
 <th style="text-align: right;">Std. Error</th>
 <th style="text-align: right;">t-statistic</th>
 <th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Low-CI</th>
+<th style="text-align: right;">High-CI</th>
 </tr>
 </thead>
 <tbody>
@@ -472,27 +490,35 @@ season --&gt; V{VIIRS}
 <td style="text-align: right;">1.769</td>
 <td style="text-align: right;">11.356</td>
 <td style="text-align: right;">0.000</td>
+<td style="text-align: right;">16.574</td>
+<td style="text-align: right;">23.598</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">ConflictPost-Conflict</td>
-<td style="text-align: right;">-14.832</td>
-<td style="text-align: right;">2.501</td>
-<td style="text-align: right;">-5.929</td>
-<td style="text-align: right;">0.000</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">CountryRomania</td>
 <td style="text-align: right;">16.564</td>
 <td style="text-align: right;">2.501</td>
 <td style="text-align: right;">6.622</td>
 <td style="text-align: right;">0.000</td>
+<td style="text-align: right;">11.597</td>
+<td style="text-align: right;">21.531</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CountryUkraine:ConflictPost-Conflict</td>
+<td style="text-align: right;">-14.832</td>
+<td style="text-align: right;">2.501</td>
+<td style="text-align: right;">-5.929</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-19.799</td>
+<td style="text-align: right;">-9.865</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">ConflictPost-Conflict:CountryRomania</td>
-<td style="text-align: right;">12.005</td>
-<td style="text-align: right;">3.503</td>
-<td style="text-align: right;">3.427</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: left;">CountryRomania:ConflictPost-Conflict</td>
+<td style="text-align: right;">-2.827</td>
+<td style="text-align: right;">2.453</td>
+<td style="text-align: right;">-1.153</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">-7.698</td>
+<td style="text-align: right;">2.043</td>
 </tr>
 </tbody>
 </table>
@@ -513,24 +539,24 @@ season --&gt; V{VIIRS}
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>(Intercept)</code></td>
+<td>(Intercept)</td>
 <td><span class="math inline">\(\beta_0\)</span></td>
 <td>Expected NTL in Ukraine Pre-Conflict</td>
 </tr>
 <tr class="even">
-<td><code>ConflictPost-Conflict</code></td>
+<td>CountryRomania</td>
 <td><span class="math inline">\(\beta_1\)</span></td>
-<td>Difference in NTL in Ukraine Pre/Post-Conflict</td>
+<td>Expected NTL in Romania Pre-Conflict</td>
 </tr>
 <tr class="odd">
-<td><code>CountryRomania</code></td>
+<td>CountryUkraine:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_2\)</span></td>
-<td>Difference in NTL between Ukraine and Romania Pre-Conflict</td>
+<td>Difference in NTL in Ukraine Pre/Post-Conflict</td>
 </tr>
 <tr class="even">
-<td><code>ConflictPost-Conflict:CountryRomania</code></td>
+<td>CountryRomania:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_3\)</span></td>
-<td>Difference in NTL between Ukraine and Romania Post-Conflict</td>
+<td>Difference in NTL in Romania Pre/Post-Conflict</td>
 </tr>
 </tbody>
 </table>
@@ -545,10 +571,91 @@ season --&gt; V{VIIRS}
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(pal_anova,</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"ANOVA Test on Seasonal Significance in Palestine and Israel"</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(seasonal_pal_lm, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Palestine and Israel accounting for Seasonality"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Multivariate Regression of NTL in Palestine and Israel accounting for Seasonality</caption>
+<colgroup>
+<col style="width: 40%">
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Term</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t-statistic</th>
+<th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Low-CI</th>
+<th style="text-align: right;">High-CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">44.9836</td>
+<td style="text-align: right;">3.0961</td>
+<td style="text-align: right;">14.5291</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">38.8621</td>
+<td style="text-align: right;">51.1052</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CountryIsrael</td>
+<td style="text-align: right;">40.7703</td>
+<td style="text-align: right;">4.0332</td>
+<td style="text-align: right;">10.1086</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">32.7959</td>
+<td style="text-align: right;">48.7447</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SeasonWinter</td>
+<td style="text-align: right;">2.0902</td>
+<td style="text-align: right;">2.8924</td>
+<td style="text-align: right;">0.7227</td>
+<td style="text-align: right;">0.4711</td>
+<td style="text-align: right;">-3.6286</td>
+<td style="text-align: right;">7.8089</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CountryPalestine:ConflictPost-Conflict</td>
+<td style="text-align: right;">-7.9584</td>
+<td style="text-align: right;">4.0332</td>
+<td style="text-align: right;">-1.9732</td>
+<td style="text-align: right;">0.0505</td>
+<td style="text-align: right;">-15.9328</td>
+<td style="text-align: right;">0.0160</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CountryIsrael:ConflictPost-Conflict</td>
+<td style="text-align: right;">3.6457</td>
+<td style="text-align: right;">4.0332</td>
+<td style="text-align: right;">0.9039</td>
+<td style="text-align: right;">0.3676</td>
+<td style="text-align: right;">-4.3287</td>
+<td style="text-align: right;">11.6201</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(pal_anova,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"ANOVA Test on Seasonal Significance in Palestine and Israel"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -577,8 +684,8 @@ season --&gt; V{VIIRS}
 <td style="text-align: right;">40699.68</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">152.909</td>
-<td style="text-align: right;">0.522</td>
-<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">0.5222</td>
+<td style="text-align: right;">0.4711</td>
 </tr>
 </tbody>
 </table>
@@ -587,10 +694,91 @@ season --&gt; V{VIIRS}
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(ukr_anova,</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"ANOVA Test on Seasonal Significance in Ukraine and Romania"</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(seasonal_ukr_lm, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality</caption>
+<colgroup>
+<col style="width: 39%">
+<col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Term</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t-statistic</th>
+<th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Low-CI</th>
+<th style="text-align: right;">High-CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">19.9701</td>
+<td style="text-align: right;">2.1068</td>
+<td style="text-align: right;">9.4789</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">15.7865</td>
+<td style="text-align: right;">24.1538</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CountryRomania</td>
+<td style="text-align: right;">16.5640</td>
+<td style="text-align: right;">2.5148</td>
+<td style="text-align: right;">6.5867</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">11.5702</td>
+<td style="text-align: right;">21.5578</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SeasonWinter</td>
+<td style="text-align: right;">0.1860</td>
+<td style="text-align: right;">1.8078</td>
+<td style="text-align: right;">0.1029</td>
+<td style="text-align: right;">0.9183</td>
+<td style="text-align: right;">-3.4039</td>
+<td style="text-align: right;">3.7759</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CountryUkraine:ConflictPost-Conflict</td>
+<td style="text-align: right;">-14.8318</td>
+<td style="text-align: right;">2.5148</td>
+<td style="text-align: right;">-5.8979</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">-19.8257</td>
+<td style="text-align: right;">-9.8380</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CountryRomania:ConflictPost-Conflict</td>
+<td style="text-align: right;">-2.8183</td>
+<td style="text-align: right;">2.4675</td>
+<td style="text-align: right;">-1.1422</td>
+<td style="text-align: right;">0.2563</td>
+<td style="text-align: right;">-7.7182</td>
+<td style="text-align: right;">2.0816</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(ukr_anova,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"ANOVA Test on Seasonal Significance in Ukraine and Romania"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -633,51 +821,62 @@ season --&gt; V{VIIRS}
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign betas to plot</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>beta_0 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_pal_lm)[<span class="st">"(Intercept)"</span>]</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>beta_1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_pal_lm)[<span class="st">"ConflictPost-Conflict"</span>]</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>beta_2 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_pal_lm)[<span class="st">"CountryIsrael"</span>]</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>beta_3 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_pal_lm)[<span class="st">"ConflictPost-Conflict:CountryIsrael"</span>]</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>pre_ref <span class="ot">&lt;-</span> beta_0</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>pre_control <span class="ot">&lt;-</span> beta_0 <span class="sc">+</span> beta_2</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>post_ref <span class="ot">&lt;-</span> beta_0 <span class="sc">+</span> beta_1</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>post_control <span class="ot">&lt;-</span> beta_0 <span class="sc">+</span> beta_1 <span class="sc">+</span> beta_2 <span class="sc">+</span> beta_3</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  pal_ntl,</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> Conflict,</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>,</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> City</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> pal_colors) <span class="sc">+</span></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_ref,</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Palestine Pre-Conflict"</span>,</span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_control,</span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Israel Pre-Conflict"</span>,</span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_ref,</span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Palestine Post-Conflict"</span>,</span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_control,</span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Israel Post-Conflict"</span>,</span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VIIRS Radiance Over Time"</span>,</span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span></span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign betas to plot</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pal_grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Country =</span> <span class="fu">c</span>(<span class="st">"Palestine"</span>, <span class="st">"Israel"</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Conflict =</span> <span class="fu">c</span>(<span class="st">"Pre-Conflict"</span>, <span class="st">"Post-Conflict"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>pal_pred <span class="ot">&lt;-</span> pal_grid <span class="sc">|&gt;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict</span>(viirs_pal_lm, <span class="at">newdata =</span> pal_grid))</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>pre_ref <span class="ot">&lt;-</span> pal_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">1</span>]</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>pre_control <span class="ot">&lt;-</span> pal_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">3</span>]</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>post_ref <span class="ot">&lt;-</span> pal_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>post_control <span class="ot">&lt;-</span> pal_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">4</span>]</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  pal_ntl,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> Conflict,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> City</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> pal_colors) <span class="sc">+</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_ref,</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Palestine Pre-Conflict"</span>,</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_control,</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Israel Pre-Conflict"</span>,</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_ref,</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Palestine Post-Conflict"</span>,</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_control,</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Israel Post-Conflict"</span>,</span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VIIRS Radiance Over Time"</span>,</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -690,51 +889,62 @@ season --&gt; V{VIIRS}
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign betas to plot</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>beta_0 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_ukr_lm)[<span class="st">"(Intercept)"</span>]</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>beta_1 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_ukr_lm)[<span class="st">"ConflictPost-Conflict"</span>]</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>beta_2 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_ukr_lm)[<span class="st">"CountryRomania"</span>]</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>beta_3 <span class="ot">&lt;-</span> <span class="fu">coef</span>(viirs_ukr_lm)[<span class="st">"ConflictPost-Conflict:CountryRomania"</span>]</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>pre_ref <span class="ot">&lt;-</span> beta_0</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>pre_control <span class="ot">&lt;-</span> beta_0 <span class="sc">+</span> beta_2</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>post_ref <span class="ot">&lt;-</span> beta_0 <span class="sc">+</span> beta_1</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>post_control <span class="ot">&lt;-</span> beta_0 <span class="sc">+</span> beta_1 <span class="sc">+</span> beta_2 <span class="sc">+</span> beta_3</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  ukr_ntl,</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> Conflict,</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>,</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> City</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> ukr_colors) <span class="sc">+</span></span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_ref,</span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Ukraine Pre-Conflict"</span>,</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_control,</span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Romania Pre-Conflict"</span>,</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_ref,</span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Ukraine Post-Conflict"</span>,</span>
-<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
-<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_control,</span>
-<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Romania Post-Conflict"</span>,</span>
-<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
-<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VIIRS Radiance Over Time"</span>,</span>
-<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span></span>
-<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign betas to plot</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ukr_grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Country =</span> <span class="fu">c</span>(<span class="st">"Ukraine"</span>, <span class="st">"Romania"</span>),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Conflict =</span> <span class="fu">c</span>(<span class="st">"Pre-Conflict"</span>, <span class="st">"Post-Conflict"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>ukr_pred <span class="ot">&lt;-</span> ukr_grid <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">predict</span>(viirs_ukr_lm, <span class="at">newdata =</span> ukr_grid))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>pre_ref <span class="ot">&lt;-</span> ukr_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">1</span>]</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>pre_control <span class="ot">&lt;-</span> ukr_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">3</span>]</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>post_ref <span class="ot">&lt;-</span> ukr_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>post_control <span class="ot">&lt;-</span> ukr_pred<span class="sc">$</span><span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>[<span class="dv">4</span>]</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  ukr_ntl,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> Conflict,</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Average Radiance</span><span class="st">`</span>,</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> City</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> ukr_colors) <span class="sc">+</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_ref,</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Ukraine Pre-Conflict"</span>,</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_control,</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Romania Pre-Conflict"</span>,</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_ref,</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Ukraine Post-Conflict"</span>,</span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_control,</span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Romania Post-Conflict"</span>,</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VIIRS Radiance Over Time"</span>,</span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>

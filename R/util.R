@@ -12,26 +12,26 @@ library(stars)
 
 # Countries of interest: Ukraine, Palestine 
 
-# Countries for control: Romania, Israel
+# Countries for control: Romania, Egypt
 
 # Define cities in interest areas and control areas
 # Three biggest cities in Ukraine (interest area) and Romania (control area)
 ukraine <- c('Kiev', 'Kharkiv', 'Odesa')
 romania <- c('Bucharest', 'Cluj-Napoca', 'Iasi')
 
-# Three biggest cities in Palestine (interest area) and Israel (control area)
+# Three biggest cities in Palestine (interest area) and Egypt (control area)
 palestine <- c('Ghazzah', 'Hebron', 'Nabulus')
-israel <- c('Jerusalem', 'Tel Aviv-Yafo', 'Haifa')
+egypt <- c('Cairo', 'Alexandria', 'Ismailia')
 
 # Load data
 urban_areas <- st_read(here("data", "World_Urban_Areas")) |> 
-    filter(Name %in% c(ukraine, romania, palestine, israel)) |> 
+    filter(Name %in% c(ukraine, romania, palestine, egypt)) |> 
     st_transform("EPSG:4326")
 
 # Import the NTL CSVs
 
 # Get a list of all CSV file paths in the folder
-data_dir <- here("data", "ukr_pal_ntl")
+data_dir <- here("data", "ukr_rom_pal_egp_ntl")
 
 ukr_files <- list.files(
     path = data_dir, 
@@ -110,15 +110,15 @@ for (i in seq_len(nrow(ukr_ntl))) {
   }
 }
 
-### Palestine and Israel
+### Palestine and Egypt
 
 for (i in seq_len(nrow(pal_ntl))) {
   city <- pal_ntl$City[i]
   
   if (city %in% palestine) {
     pal_ntl$Country[i] <- "Palestine"
-  } else if (city %in% israel) {
-    pal_ntl$Country[i] <- "Israel"
+  } else if (city %in% egypt) {
+    pal_ntl$Country[i] <- "Egypt"
   }
 }
 

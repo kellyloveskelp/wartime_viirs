@@ -8,7 +8,7 @@ set_theme(klk_theme())
 
 ## Question: Is there a difference in VIIRS NTL Radiance before and after wartime conflict?
 
-### Palestine vs Israel
+### Palestine vs Egypt
 
 # Set the reference levels
 pal_ntl$Country <- relevel(as.factor(pal_ntl$Country), ref = "Palestine")
@@ -32,7 +32,7 @@ summary(viirs_ukr_lm)
 
 ## **Question:** Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?
 
-## Palestine vs Israel
+## Palestine vs Egypt
 # Set the reference level
 pal_ntl$Season <- relevel(as.factor(pal_ntl$Season), ref = "Summer")
 
