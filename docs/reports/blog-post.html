@@ -187,7 +187,13 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <li><label><input type="checkbox">The data are explained using text and figures</label></li>
 <li><label><input type="checkbox">The theorized causal relationships are described with a DAG</label></li>
 </ul>
-<p><strong>Conflict began in Ukraine on Feb 24, 2021.</strong></p>
+</section>
+<section id="introduction-to-viirs-nighttime-light-ntl" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-viirs-nighttime-light-ntl">Introduction to VIIRS Nighttime Light (NTL)</h2>
+<section id="war-in-ukraine-2022-and-palestine-2023" class="level3">
+<h3 class="anchored" data-anchor-id="war-in-ukraine-2022-and-palestine-2023">War in Ukraine (2022) and Palestine (2023)</h3>
+<p>Conflict began in Ukraine on Feb 24, 2021.</p>
+<p>Conflict began in Palestine on Oct 7, 2022.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -209,8 +215,9 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Nightime Light (NTL) in Ukraine and Romania"</span>,</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 1."</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -220,7 +227,6 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Conflict began in Palestine on Oct 7, 2022.</strong></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -239,10 +245,11 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>) <span class="sc">+</span></span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Nightime Light (NTL) in Palestine and Israel"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Nightime Light (NTL) in Palestine and Egypt"</span>,</span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 2."</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -253,6 +260,10 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 </div>
 </div>
 <p><em>Commentary</em></p>
+</section>
+</section>
+<section id="causal-relationships-in-a-directed-acyclic-graph-dag" class="level2">
+<h2 class="anchored" data-anchor-id="causal-relationships-in-a-directed-acyclic-graph-dag">Causal Relationships in a Directed Acyclic Graph (DAG)</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -274,11 +285,18 @@ season --&gt; V{VIIRS}
 </div>
 </div>
 </div>
-<p><em>Explanation</em></p>
+<section id="theororetical-causal-relationships" class="level4">
+<h4 class="anchored" data-anchor-id="theororetical-causal-relationships">Theororetical Causal Relationships</h4>
 <ul>
-<li><p>Conflict –&gt; Displacement –&gt; VIIRS: <strong>Mediator</strong>. Will not be included in the model.</p></li>
-<li><p>Conflict –&gt; Infra. AND City –&gt; Infra: <strong>Collider</strong>. Will not be included in the model.</p></li>
+<li><p>Conflict –&gt; VIIRS: <strong>Causal</strong>. Wartime conflict causes infrastructure destruction, displacement of residents, and deaths which lead to diminished VIIRS NTL.</p></li>
+<li><p>Country –&gt; Conflict: <strong>Causal</strong>. Two countries attacked in wartime conflict (Palestine/Ukraine), controlled by two countries not attacked in wartime conflict (Egypt/Romania). From this frame of reference, the country “causes” conflict.</p></li>
+<li><p>Country –&gt; City: <strong>Confouder (backdoor)</strong>. Three cities in each country to control for differences in infrastructure development. Demonstrates causal relationship with VIIRS through backdoor path.</p></li>
+<li><p>City –&gt; VIIRS: <strong>Casual</strong>. The level of infrastructure development in each city will cause a difference in the VIIRS NTL radiance levels</p></li>
+<li><p>Season –&gt; VIIRS: <strong>Confounder</strong>. Potential confounding variable as NTL changes with seasonal daylight and nighttime duration change over the course of the year.</p></li>
+<li><p>Conflict –&gt; Displacement –&gt; VIIRS: <strong>Mediator</strong>. Will not be included in the model in order to measure <strong>total effect</strong> of Conflict on VIIRS NTL.</p></li>
+<li><p>Conflict –&gt; Infra. &lt;- City: <strong>Collider</strong>. Will not be included in the model. Analyzing multiple cities of varying sizes accounts for the differences in infrastructure via a <strong>cofounding</strong> variable.</p></li>
 </ul>
+<p>The casual relationships will be accounted for via a <strong>multivariate, categorical regression model</strong>.</p>
 </section>
 <section id="statistical-model-35" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-model-35">Statistical model (35%)</h3>
@@ -296,14 +314,16 @@ season --&gt; V{VIIRS}
 <li><label><input type="checkbox">A hypothesis is tested and the evidence is interpreted</label></li>
 </ul>
 </section>
-<section id="question-1-is-there-a-difference-in-viirs-ntl-radiance-before-and-after-wartime-conflict" class="level2">
-<h2 class="anchored" data-anchor-id="question-1-is-there-a-difference-in-viirs-ntl-radiance-before-and-after-wartime-conflict">Question 1: Is there a difference in VIIRS NTL Radiance before and after wartime conflict?</h2>
-<p><em>Hypothesis:</em></p>
+</section>
+<section id="question-1-is-there-a-difference-in-ntl-radiance-between-countries-before-and-after-wartime-conflict" class="level2">
+<h2 class="anchored" data-anchor-id="question-1-is-there-a-difference-in-ntl-radiance-between-countries-before-and-after-wartime-conflict">Question 1: Is there a difference in NTL radiance between countries before and after wartime conflict?</h2>
+<p><strong>Null Hypothesis:</strong> Country has <strong>no</strong> effect on NTL Post-Conflict.</p>
+<p><strong>Alternative Hypothesis:</strong> Country has an effect on NTL Post-Conflict.</p>
 <p><span class="math display">\[\begin{aligned}
 \text{VIIRS NTL(Rad)} = \beta_0 &amp;+ \beta_1 \text{Conflict} + \beta_2 \text{Country} + \beta_3 \text{Conflict} \times \text{Country} + \varepsilon
 \end{aligned}\]</span></p>
 <p><span class="math inline">\(\text{Conflict} = 1, \text{ if Post-Conflict, otherwise }0.\)</span></p>
-<p><span class="math inline">\(\text{Country} = 1, \text{ if Israel or Romania, otherwise }0.\)</span></p>
+<p><span class="math inline">\(\text{Country} = 1, \text{ if Egypt or Romania, otherwise }0.\)</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -335,8 +355,8 @@ season --&gt; V{VIIRS}
 </tbody>
 </table>
 </section>
-<section id="palestine-vs-israel" class="level2">
-<h2 class="anchored" data-anchor-id="palestine-vs-israel">Palestine vs Israel</h2>
+<section id="palestine-vs-egypt" class="level2">
+<h2 class="anchored" data-anchor-id="palestine-vs-egypt">Palestine vs Egypt</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -344,12 +364,12 @@ season --&gt; V{VIIRS}
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Palestine and Israel"</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 3. Multivariate Regression of NTL in Palestine and Egypt"</span></span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Multivariate Regression of NTL in Palestine and Israel</caption>
+<caption>Figure 3. Multivariate Regression of NTL in Palestine and Egypt</caption>
 <colgroup>
 <col style="width: 40%">
 <col style="width: 9%">
@@ -374,38 +394,38 @@ season --&gt; V{VIIRS}
 <tr class="odd">
 <td style="text-align: left;">(Intercept)</td>
 <td style="text-align: right;">45.8545</td>
-<td style="text-align: right;">2.8470</td>
-<td style="text-align: right;">16.1060</td>
+<td style="text-align: right;">3.795</td>
+<td style="text-align: right;">12.0828</td>
 <td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">40.2258</td>
-<td style="text-align: right;">51.4833</td>
+<td style="text-align: right;">38.3516</td>
+<td style="text-align: right;">53.3575</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">CountryIsrael</td>
-<td style="text-align: right;">40.7703</td>
-<td style="text-align: right;">4.0263</td>
-<td style="text-align: right;">10.1259</td>
-<td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">32.8100</td>
-<td style="text-align: right;">48.7306</td>
+<td style="text-align: left;">CountryEgypt</td>
+<td style="text-align: right;">10.7826</td>
+<td style="text-align: right;">5.367</td>
+<td style="text-align: right;">2.0091</td>
+<td style="text-align: right;">0.0465</td>
+<td style="text-align: right;">0.1718</td>
+<td style="text-align: right;">21.3934</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">CountryPalestine:ConflictPost-Conflict</td>
 <td style="text-align: right;">-7.9584</td>
-<td style="text-align: right;">4.0263</td>
-<td style="text-align: right;">-1.9766</td>
-<td style="text-align: right;">0.0501</td>
-<td style="text-align: right;">-15.9187</td>
-<td style="text-align: right;">0.0019</td>
+<td style="text-align: right;">5.367</td>
+<td style="text-align: right;">-1.4829</td>
+<td style="text-align: right;">0.1404</td>
+<td style="text-align: right;">-18.5692</td>
+<td style="text-align: right;">2.6524</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">CountryIsrael:ConflictPost-Conflict</td>
-<td style="text-align: right;">3.6457</td>
-<td style="text-align: right;">4.0263</td>
-<td style="text-align: right;">0.9055</td>
-<td style="text-align: right;">0.3668</td>
-<td style="text-align: right;">-4.3146</td>
-<td style="text-align: right;">11.6060</td>
+<td style="text-align: left;">CountryEgypt:ConflictPost-Conflict</td>
+<td style="text-align: right;">-0.8271</td>
+<td style="text-align: right;">5.367</td>
+<td style="text-align: right;">-0.1541</td>
+<td style="text-align: right;">0.8777</td>
+<td style="text-align: right;">-11.4379</td>
+<td style="text-align: right;">9.7837</td>
 </tr>
 </tbody>
 </table>
@@ -413,9 +433,9 @@ season --&gt; V{VIIRS}
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 22%">
-<col style="width: 22%">
-<col style="width: 55%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 52%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -431,19 +451,19 @@ season --&gt; V{VIIRS}
 <td>Expected NTL in Palestine Pre-Conflict</td>
 </tr>
 <tr class="even">
-<td>CountryIsrael</td>
+<td>CountryEgypt</td>
 <td><span class="math inline">\(\beta_1\)</span></td>
-<td>Expected NTL in Israel Pre-Conflict</td>
+<td>Expected difference in NTL between Palestine and Egypt Pre-Conflict</td>
 </tr>
 <tr class="odd">
 <td>CountryPalestine:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_2\)</span></td>
-<td>Difference in NTL in Palestine Pre/Post-Conflict</td>
+<td>Expected difference in NTL in Palestine Pre- to Post-Conflict</td>
 </tr>
 <tr class="even">
-<td>CountryIsrael:ConflictPost-Conflict</td>
+<td>CountryEgypt:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_3\)</span></td>
-<td>Difference in NTL in Israel Pre/Post-Conflict</td>
+<td>Expected difference in NTL between Palestine and Egypt Post-Conflict</td>
 </tr>
 </tbody>
 </table>
@@ -457,12 +477,12 @@ season --&gt; V{VIIRS}
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Palestine and Israel"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 4. Multivariate Regression of NTL in Ukraine and Romania"</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Multivariate Regression of NTL in Palestine and Israel</caption>
+<caption>Figure 4. Multivariate Regression of NTL in Ukraine and Romania</caption>
 <colgroup>
 <col style="width: 39%">
 <col style="width: 9%">
@@ -526,9 +546,9 @@ season --&gt; V{VIIRS}
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 22%">
-<col style="width: 22%">
-<col style="width: 55%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 52%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -546,28 +566,32 @@ season --&gt; V{VIIRS}
 <tr class="even">
 <td>CountryRomania</td>
 <td><span class="math inline">\(\beta_1\)</span></td>
-<td>Expected NTL in Romania Pre-Conflict</td>
+<td>Expected difference in NTL between Ukraine and Romania Pre-Conflict</td>
 </tr>
 <tr class="odd">
 <td>CountryUkraine:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_2\)</span></td>
-<td>Difference in NTL in Ukraine Pre/Post-Conflict</td>
+<td>Expected difference in NTL in Ukraine Pre- to Post-Conflict</td>
 </tr>
 <tr class="even">
 <td>CountryRomania:ConflictPost-Conflict</td>
 <td><span class="math inline">\(\beta_3\)</span></td>
-<td>Difference in NTL in Romania Pre/Post-Conflict</td>
+<td>Expected difference in NTL between Ukraine and Romania Post-Conflict</td>
 </tr>
 </tbody>
 </table>
 <p><em>Interpretation</em></p>
 </section>
-<section id="question-2-does-season-have-a-significant-effect-on-the-relationship-between-viirs-ntl-and-wartime-conflict" class="level2">
-<h2 class="anchored" data-anchor-id="question-2-does-season-have-a-significant-effect-on-the-relationship-between-viirs-ntl-and-wartime-conflict">Question 2: Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?</h2>
-<p><em>Hypothesis:</em></p>
+<section id="question-2-does-season-have-a-significant-effect-on-ntl-radiance" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-does-season-have-a-significant-effect-on-ntl-radiance">Question 2: Does season have a significant effect on NTL radiance?</h2>
+<p><strong>Null Hypothesis:</strong> Season has <strong>no</strong> effect on NTL.</p>
+<p><strong>Alternative Hypothesis:</strong> Season has an effect on NTL.</p>
 <p><span class="math display">\[\begin{aligned}
-\text{VIIRS NTL} = \beta_0 &amp;+ \beta_1 \text{Conflict} + \beta_2 \text{Conflict} \times \text{Country} + \beta_3 \text{Season} + \varepsilon
-\end{aligned}\]</span> <span class="math inline">\(\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.\)</span> <span class="math inline">\(\text{Country} = 1, \text{ if Israel, otherwise }0.\)</span> <span class="math inline">\(\text{Season} = 1, \text{ if Winter, otherwise }0.\)</span></p>
+\text{VIIRS NTL} = \beta_0 &amp;+ + \beta_2 \text{Country} + \beta_3 \text{Season} +\beta_3 \text{Conflict} + \beta_4 \text{Conflict} \times \text{Country} + \varepsilon
+\end{aligned}\]</span></p>
+<p><span class="math inline">\(\text{Country} = 1, \text{ if Egypt, otherwise }0.\)</span></p>
+<p><span class="math inline">\(\text{Season} = 1, \text{ if Winter, otherwise }0.\)</span></p>
+<p><span class="math inline">\(\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.\)</span></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -575,12 +599,12 @@ season --&gt; V{VIIRS}
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Palestine and Israel accounting for Seasonality"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 5. Multivariate Regression of NTL in Palestine and Egypt accounting for Seasonality"</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Multivariate Regression of NTL in Palestine and Israel accounting for Seasonality</caption>
+<caption>Figure 5. Multivariate Regression of NTL in Palestine and Egypt accounting for Seasonality</caption>
 <colgroup>
 <col style="width: 40%">
 <col style="width: 9%">
@@ -604,48 +628,48 @@ season --&gt; V{VIIRS}
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">44.9836</td>
-<td style="text-align: right;">3.0961</td>
-<td style="text-align: right;">14.5291</td>
+<td style="text-align: right;">44.8851</td>
+<td style="text-align: right;">4.1293</td>
+<td style="text-align: right;">10.8698</td>
 <td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">38.8621</td>
-<td style="text-align: right;">51.1052</td>
+<td style="text-align: right;">36.7206</td>
+<td style="text-align: right;">53.0495</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">CountryIsrael</td>
-<td style="text-align: right;">40.7703</td>
-<td style="text-align: right;">4.0332</td>
-<td style="text-align: right;">10.1086</td>
-<td style="text-align: right;">0.0000</td>
-<td style="text-align: right;">32.7959</td>
-<td style="text-align: right;">48.7447</td>
+<td style="text-align: left;">CountryEgypt</td>
+<td style="text-align: right;">10.7826</td>
+<td style="text-align: right;">5.3792</td>
+<td style="text-align: right;">2.0045</td>
+<td style="text-align: right;">0.0470</td>
+<td style="text-align: right;">0.1470</td>
+<td style="text-align: right;">21.4182</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SeasonWinter</td>
-<td style="text-align: right;">2.0902</td>
-<td style="text-align: right;">2.8924</td>
-<td style="text-align: right;">0.7227</td>
-<td style="text-align: right;">0.4711</td>
-<td style="text-align: right;">-3.6286</td>
-<td style="text-align: right;">7.8089</td>
+<td style="text-align: right;">2.3267</td>
+<td style="text-align: right;">3.8576</td>
+<td style="text-align: right;">0.6031</td>
+<td style="text-align: right;">0.5474</td>
+<td style="text-align: right;">-5.3005</td>
+<td style="text-align: right;">9.9539</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">CountryPalestine:ConflictPost-Conflict</td>
 <td style="text-align: right;">-7.9584</td>
-<td style="text-align: right;">4.0332</td>
-<td style="text-align: right;">-1.9732</td>
-<td style="text-align: right;">0.0505</td>
-<td style="text-align: right;">-15.9328</td>
-<td style="text-align: right;">0.0160</td>
+<td style="text-align: right;">5.3792</td>
+<td style="text-align: right;">-1.4795</td>
+<td style="text-align: right;">0.1413</td>
+<td style="text-align: right;">-18.5941</td>
+<td style="text-align: right;">2.6772</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">CountryIsrael:ConflictPost-Conflict</td>
-<td style="text-align: right;">3.6457</td>
-<td style="text-align: right;">4.0332</td>
-<td style="text-align: right;">0.9039</td>
-<td style="text-align: right;">0.3676</td>
-<td style="text-align: right;">-4.3287</td>
-<td style="text-align: right;">11.6201</td>
+<td style="text-align: left;">CountryEgypt:ConflictPost-Conflict</td>
+<td style="text-align: right;">-0.8271</td>
+<td style="text-align: right;">5.3792</td>
+<td style="text-align: right;">-0.1538</td>
+<td style="text-align: right;">0.8780</td>
+<td style="text-align: right;">-11.4628</td>
+<td style="text-align: right;">9.8085</td>
 </tr>
 </tbody>
 </table>
@@ -654,12 +678,12 @@ season --&gt; V{VIIRS}
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(pal_anova,</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"ANOVA Test on Seasonal Significance in Palestine and Israel"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 6. ANOVA Test on Seasonal Significance in Palestine and Egypt"</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>ANOVA Test on Seasonal Significance in Palestine and Israel</caption>
+<caption>Figure 6. ANOVA Test on Seasonal Significance in Palestine and Egypt</caption>
 <thead>
 <tr class="header">
 <th style="text-align: right;">Res.Df</th>
@@ -673,7 +697,7 @@ season --&gt; V{VIIRS}
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">140</td>
-<td style="text-align: right;">40852.59</td>
+<td style="text-align: right;">72586.95</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: right;">NA</td>
@@ -681,11 +705,11 @@ season --&gt; V{VIIRS}
 </tr>
 <tr class="even">
 <td style="text-align: right;">139</td>
-<td style="text-align: right;">40699.68</td>
+<td style="text-align: right;">72397.48</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">152.909</td>
-<td style="text-align: right;">0.5222</td>
-<td style="text-align: right;">0.4711</td>
+<td style="text-align: right;">189.476</td>
+<td style="text-align: right;">0.3638</td>
+<td style="text-align: right;">0.5474</td>
 </tr>
 </tbody>
 </table>
@@ -698,12 +722,12 @@ season --&gt; V{VIIRS}
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">4</span>,</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-statistic"</span>, <span class="st">"p-value"</span>, <span class="st">"Low-CI"</span>, <span class="st">"High-CI"</span>),</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality"</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 7. Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality"</span></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality</caption>
+<caption>Figure 7. Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality</caption>
 <colgroup>
 <col style="width: 39%">
 <col style="width: 9%">
@@ -777,12 +801,12 @@ season --&gt; V{VIIRS}
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(ukr_anova,</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"ANOVA Test on Seasonal Significance in Ukraine and Romania"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 8. ANOVA Test on Seasonal Significance in Ukraine and Romania"</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>ANOVA Test on Seasonal Significance in Ukraine and Romania</caption>
+<caption>Figure 8. ANOVA Test on Seasonal Significance in Ukraine and Romania</caption>
 <thead>
 <tr class="header">
 <th style="text-align: right;">Res.Df</th>
@@ -814,7 +838,7 @@ season --&gt; V{VIIRS}
 </table>
 </div>
 </div>
-<p><em>Interpretation</em></p>
+<p>Given the difference between Summer and Winter NTL radiance is insignificant (p &gt; 0.05), and the F-statistic is much less than 1, we accept the null hypothesis and conclude seasonality does not have an effect on the model that is worth including in our analysis.</p>
 </section>
 <section id="final-visualizations" class="level2">
 <h2 class="anchored" data-anchor-id="final-visualizations">Final Visualizations</h2>
@@ -823,7 +847,7 @@ season --&gt; V{VIIRS}
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign betas to plot</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pal_grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Country =</span> <span class="fu">c</span>(<span class="st">"Palestine"</span>, <span class="st">"Israel"</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Country =</span> <span class="fu">c</span>(<span class="st">"Palestine"</span>, <span class="st">"Egypt"</span>),</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Conflict =</span> <span class="fu">c</span>(<span class="st">"Pre-Conflict"</span>, <span class="st">"Post-Conflict"</span>)</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>pal_pred <span class="ot">&lt;-</span> pal_grid <span class="sc">|&gt;</span></span>
@@ -853,7 +877,7 @@ season --&gt; V{VIIRS}
 <span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
 <span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> pre_control,</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Israel Pre-Conflict"</span>,</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Egypt Pre-Conflict"</span>,</span>
 <span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
 <span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
 <span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
@@ -867,7 +891,7 @@ season --&gt; V{VIIRS}
 <span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_texthline</span>(</span>
 <span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> post_control,</span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Israel Post-Conflict"</span>,</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Egypt Post-Conflict"</span>,</span>
 <span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#333333"</span>,</span>
 <span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
 <span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
@@ -875,8 +899,9 @@ season --&gt; V{VIIRS}
 <span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VIIRS Radiance Over Time"</span>,</span>
 <span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
-<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
-<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 9."</span></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -943,8 +968,9 @@ season --&gt; V{VIIRS}
 <span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VIIRS Radiance Over Time"</span>,</span>
 <span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Monthly Average Radiance"</span>,</span>
-<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span></span>
-<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 10."</span></span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -954,30 +980,6 @@ season --&gt; V{VIIRS}
 </div>
 </div>
 </div>
-<section id="professionalism-15" class="level3">
-<h3 class="anchored" data-anchor-id="professionalism-15">Professionalism (15%)</h3>
-<ul class="task-list">
-<li><label><input type="checkbox">The overall appearance of the blog post (e.g., figures, code outputs) is portfolio-quality</label></li>
-<li><label><input type="checkbox">The writing is comprehensible to a technical audience</label></li>
-<li><label><input type="checkbox">The project repository is well-organized and appropriately documented</label></li>
-</ul>
-<blockquote class="blockquote">
-<p>[!TIP] In your proposal, you identified the <em>type</em> of your response variable (prompt 3.2). Now that we’ve covered generalized linear models, revisit that answer when you choose and justify your model.</p>
-</blockquote>
-</section>
-</section>
-<section id="questions-for-feedback" class="level2">
-<h2 class="anchored" data-anchor-id="questions-for-feedback">4. Questions for feedback</h2>
-<p>At the end of your blog post, add a short section titled “Questions for feedback.” What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft? You’ll remove this section before the final draft.</p>
-</section>
-<section id="submit" class="level2">
-<h2 class="anchored" data-anchor-id="submit">5. Submit</h2>
-<p>In this homework repo, create a file named <code>project-link.md</code> containing two links:</p>
-<ol type="1">
-<li>Your project repository on GitHub</li>
-<li>Your published blog post on GitHub Pages</li>
-</ol>
-<p>Before you submit, open the GitHub Pages link in a private browser window to make sure it works and shows your latest draft.</p>
 </section>
 
 </main>

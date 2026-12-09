@@ -17,6 +17,6 @@ pal_colors <- c(
   "Nabulus" = "#E76F51", # Burnt Sienna
   # Egypt
   "Cairo" = "#134943", # Dark Teal
-  "Alexadria" = "#2a7b9d", # Blue
+  "Alexandria" = "#2a7b9d", # Blue
   "Ismailia"   = "#2A9D8F" # Teal
 )

@@ -25,13 +25,21 @@ set_theme(klk_theme())
 - [ ] The data are explained using text and figures
 - [ ] The theorized causal relationships are described with a DAG
 
+[![Image 1. Nighttime Light (NTL) in the Mediterranean captured by VIIRS.](https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights "NASA EarthData NTL"){fig-align="center"}](https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights)
+
 ## Introduction to VIIRS Nighttime Light (NTL)
 
-### War in Ukraine (2022) and Palestine (2023)
+[The Visible Infrared Imaging Radiometer Suite (VIIRS)](https://www.earthdata.nasa.gov/data/instruments/viirs) aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnershipp ([Suomi NPP](https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/suomi-npp "Suomi NPP")) and NOAA Joint Polar Satellite System platforms (NOAA-20 and NOAA-21) is measures visible light radiance from *the dark side of Earth*, aka, at night! The result are raster images much like the one shown above, in which we can easily visualize human presence on our Planet. 
 
-Conflict began in Ukraine on Feb 24, 2021. 
+There are several sources of natural nighttime radiance, such as moon light or snow albedo, however we can adjust for this noise to isolate artificial radiance from streetlights, buildings, and even ships at sea. Once cleaned, VIIRS NTL data can act as a fairly accurate proxy for human activity and development. As shown in Image 2, NTL data is currently being used to track wildfires, natural gas waste flares, and socio-economic activity, such as urban sprawl, energy demand, and demographic movement in wartime conflict areas [(NASA's Black Marble: Data in Action)](https://www.earthdata.nasa.gov/data/projects/black-marble).
 
-Conflict began in Palestine on Oct 7, 2022.
+[![Image 2. Use cases of VIIRS NTL across disciplines.](https://earthdata.nasa.gov/s3fs-public/2025-11/black-marble-10282025.png?VersionId=eu6sMBHQ6csEsuMD9TaypzP_1s1DVzf7 "NASA's Black Marble"){fig-align="center"}](https://www.earthdata.nasa.gov/data/projects/black-marble)
+
+## War in Ukraine (2022) and Palestine (2023)
+
+Conflict began in Ukraine on Feb 24, 2022.
+
+Conflict began in Palestine on Oct 7, 2023.
 
 ```{r}
 # Radiance Over Time
@@ -99,21 +107,21 @@ season --> V{VIIRS}
 
 #### Theororetical Causal Relationships
 
-  - Conflict –\> VIIRS: **Causal**. Wartime conflict causes infrastructure destruction, displacement of residents, and deaths which lead to diminished VIIRS NTL.
+- Conflict –\> VIIRS: **Causal**. Wartime conflict causes infrastructure destruction, displacement of residents, and deaths which lead to diminished VIIRS NTL.
 
-  - Country –\> Conflict: **Causal**. Two countries attacked in wartime conflict (Palestine/Ukraine), controlled by two countries not attacked in wartime conflict (Egypt/Romania). From this frame of reference, the country "causes" conflict.
+- Country –\> Conflict: **Causal**. Two countries attacked in wartime conflict (Palestine/Ukraine), controlled by two countries not attacked in wartime conflict (Egypt/Romania). From this frame of reference, the country "causes" conflict.
 
-  - Country –\> City: **Confouder (backdoor)**. Three cities in each country to control for differences in infrastructure development. Demonstrates causal relationship with VIIRS through backdoor path.
+- Country –\> City: **Confouder (backdoor)**. Three cities in each country to control for differences in infrastructure development. Demonstrates causal relationship with VIIRS through backdoor path.
 
-  - City –\> VIIRS: **Casual**. The level of infrastructure development in each city will cause a difference in the VIIRS NTL radiance levels
+- City –\> VIIRS: **Casual**. The level of infrastructure development in each city will cause a difference in the VIIRS NTL radiance levels
 
-  - Season –\> VIIRS: **Confounder**. Potential confounding variable as NTL changes with seasonal daylight and nighttime duration change over the course of the year.
+- Season –\> VIIRS: **Confounder**. Potential confounding variable as NTL changes with seasonal daylight and nighttime duration change over the course of the year.
 
-  - Conflict –\> Displacement –\> VIIRS: **Mediator**. Will not be included in the model in order to measure **total effect** of Conflict on VIIRS NTL.
+- Conflict –\> Displacement –\> VIIRS: **Mediator**. Will not be included in the model in order to measure **total effect** of Conflict on VIIRS NTL.
 
-  - Conflict –\> Infra. <\- City: **Collider**. Will not be included in the model. Analyzing multiple cities of varying sizes accounts for the differences in infrastructure via a **cofounding** variable.
+- Conflict –\> Infra. \<- City: **Collider**. Will not be included in the model. Analyzing multiple cities of varying sizes accounts for the differences in infrastructure via a **cofounding** variable.
 
-The casual relationships will be accounted for via a **multivariate, categorical regression model**. 
+The casual relationships will be accounted for via a **multivariate, categorical regression model**.
 
 ### Statistical model (35%)
 
@@ -160,11 +168,19 @@ tidy(viirs_pal_lm, conf.int = TRUE) |>
 ```
 
 | Term | Parameter | Estimate Meaning |
-|-----------------|-----------------|--------------------------------------|
+|------------------|------------------|-------------------------------------|
 | (Intercept) | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
 | CountryEgypt | $\beta_1$ | Expected difference in NTL between Palestine and Egypt Pre-Conflict |
 | CountryPalestine:ConflictPost-Conflict | $\beta_2$ | Expected difference in NTL in Palestine Pre- to Post-Conflict |
 | CountryEgypt:ConflictPost-Conflict | $\beta_3$ | Expected difference in NTL between Palestine and Egypt Post-Conflict |
+
+#### Interpretation
+
+In the case of the Israeli-Palestine war, we accept the null hypothesis that country *does not* have a significant effect on NTL after October 7th, 2023 (Post-Conflict).
+
+#### Limitations
+
+Grouping cities together by country discounts the variance in NTL within each city. Given most of attacks in the Israeli-Palestine war have been concetrated in Gaza, there is an evident decrease in NTL within Gaza as shown in Figure 1. If the model accounted for variance between cities, it is likely there is a significant difference between Pre-/Post-Conflict NTL within Gaza.
 
 ## Ukraine vs Romania
 
@@ -178,13 +194,19 @@ tidy(viirs_ukr_lm, conf.int = TRUE) |>
 ```
 
 | Term | Parameter | Estimate Meaning |
-|-----------------|-----------------|--------------------------------------|
+|------------------|------------------|-------------------------------------|
 | (Intercept) | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
 | CountryRomania | $\beta_1$ | Expected difference in NTL between Ukraine and Romania Pre-Conflict |
 | CountryUkraine:ConflictPost-Conflict | $\beta_2$ | Expected difference in NTL in Ukraine Pre- to Post-Conflict |
 | CountryRomania:ConflictPost-Conflict | $\beta_3$ | Expected difference in NTL between Ukraine and Romania Post-Conflict |
 
-*Interpretation*
+#### Interpretation
+
+In the case of the Russia-Ukraine war, we reject the null hypothesis that country *does* have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).
+
+#### Limitations
+
+What are limiations ??
 
 ## Question 2: Does season have a significant effect on NTL radiance?
 
@@ -230,7 +252,7 @@ kable(ukr_anova,
     )
 ```
 
-Given the difference between Summer and Winter NTL radiance is insignificant (p > 0.05), and the F-statistic is much less than 1, we accept the null hypothesis and conclude seasonality does not have an effect on the model that is worth including in our analysis. 
+Given the difference between Summer and Winter NTL radiance is insignificant (p \> 0.05), and the F-statistic is much less than 1, we accept the null hypothesis and conclude seasonality does not have an effect on the model that is worth including in our analysis.
 
 ## Final Visualizations
 
