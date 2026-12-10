@@ -176,7 +176,7 @@ tidy(viirs_pal_lm, conf.int = TRUE) |>
 
 #### Interpretation
 
-In the case of the Israeli-Palestine war, we accept the null hypothesis that country *does not* have a significant effect on NTL after October 7th, 2023 (Post-Conflict).
+In the case of the Israeli-Palestine war, we **accept** the null hypothesis that country *does not* have a significant effect on NTL after October 7th, 2023 (Post-Conflict).
 
 #### Limitations
 
@@ -202,13 +202,15 @@ tidy(viirs_ukr_lm, conf.int = TRUE) |>
 
 #### Interpretation
 
-In the case of the Russia-Ukraine war, we reject the null hypothesis that country *does* have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).
+In the case of the Russia-Ukraine war, we **reject** the null hypothesis and conclude that country *does* have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).
 
 #### Limitations
 
 What are limiations ??
 
-## Question 2: Does season have a significant effect on NTL radiance?
+## Question 2: Does including season have a significant effect on our model?
+
+First, we test the following hypothesis.
 
 **Null Hypothesis:** Season has **no** effect on NTL.
 
@@ -223,6 +225,8 @@ $\text{Country} = 1, \text{ if Egypt, otherwise }0.$
 $\text{Season} = 1, \text{ if Winter, otherwise }0.$
 
 $\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.$
+
+Then, we run an ANOVA test to compare our models with and without season included.
 
 ```{r}
 tidy(seasonal_pal_lm, conf.int = TRUE) |> 
@@ -252,7 +256,7 @@ kable(ukr_anova,
     )
 ```
 
-Given the difference between Summer and Winter NTL radiance is insignificant (p \> 0.05), and the F-statistic is much less than 1, we accept the null hypothesis and conclude seasonality does not have an effect on the model that is worth including in our analysis.
+Given the difference between Summer and Winter NTL radiance is insignificant (p \> 0.05), and the F-statistic is much less than 1, we **accept** the null hypothesis and conclude seasonality does not have an effect on the regression model that is worth including in our analysis.
 
 ## Final Visualizations
 
