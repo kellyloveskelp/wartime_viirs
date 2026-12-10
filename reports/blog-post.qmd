@@ -25,7 +25,7 @@ set_theme(klk_theme())
 - [ ] The data are explained using text and figures
 - [ ] The theorized causal relationships are described with a DAG
 
-[![Image 1. Nighttime Light (NTL) in the Mediterranean captured by VIIRS.](https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights "NASA EarthData NTL"){fig-align="center"}](https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights)
+[![Image 1. Nighttime Light (NTL) in the Mediterranean captured by VIIRS.](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/90000/90008/europe_vir_2016.jpg "NASA EarthData NTL"){fig-align="center"}](https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights)
 
 ## Introduction to VIIRS Nighttime Light (NTL)
 
