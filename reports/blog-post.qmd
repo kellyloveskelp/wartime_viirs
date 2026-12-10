@@ -31,13 +31,13 @@ set_theme(klk_theme())
 
 [The Visible Infrared Imaging Radiometer Suite (VIIRS)](https://www.earthdata.nasa.gov/data/instruments/viirs) aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnershipp ([Suomi NPP](https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/suomi-npp "Suomi NPP")) and NOAA Joint Polar Satellite System platforms (NOAA-20 and NOAA-21) is measures visible light radiance from *the dark side of Earth*, aka, at night! The result are raster images much like the one shown above, in which we can easily visualize human presence on our Planet. 
 
-There are several sources of natural nighttime radiance, such as moon light or snow albedo, however we can adjust for this noise to isolate artificial radiance from streetlights, buildings, and even ships at sea. Once cleaned, VIIRS NTL data can act as a fairly accurate proxy for human activity and development. As shown in Image 2, NTL data is currently being used to track wildfires, natural gas waste flares, and socio-economic activity, such as urban sprawl, energy demand, and demographic movement in wartime conflict areas [(NASA's Black Marble: Data in Action)](https://www.earthdata.nasa.gov/data/projects/black-marble).
+There are several sources of natural nighttime radiance, such as moonlight or snow albedo, however we can adjust for this noise and isolate for artificial radiance from streetlights, buildings, and even ships at sea. Once cleaned, VIIRS NTL data can act as a fairly accurate proxy for human activity and development. As shown in Image 2, NTL data is currently being used to track wildfires, natural gas waste flares, and socio-economic activity, such as urban sprawl, energy demand, and demographic movement in wartime conflict areas [(NASA's Black Marble: Data in Action)](https://www.earthdata.nasa.gov/data/projects/black-marble).
 
 [![Image 2. Use cases of VIIRS NTL across disciplines.](https://earthdata.nasa.gov/s3fs-public/2025-11/black-marble-10282025.png?VersionId=eu6sMBHQ6csEsuMD9TaypzP_1s1DVzf7 "NASA's Black Marble"){fig-align="center"}](https://www.earthdata.nasa.gov/data/projects/black-marble)
 
 ## War in Ukraine (2022) and Palestine (2023)
 
-Conflict began in Ukraine on Feb 24, 2022.
+The Russo-Ukranian war began in 2014, however, was severely escalated with the Russian invasion Kyiv (Keiv), Ukraine on Feb 24, 2022. https://www.cnn.com/interactive/2022/03/world/ukraine-satellite-images/
 
 Conflict began in Palestine on Oct 7, 2023.
 

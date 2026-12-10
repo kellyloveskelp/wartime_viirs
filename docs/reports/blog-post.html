@@ -187,13 +187,36 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <li><label><input type="checkbox">The data are explained using text and figures</label></li>
 <li><label><input type="checkbox">The theorized causal relationships are described with a DAG</label></li>
 </ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights"><img src="https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights.png" title="NASA EarthData NTL" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+</figure>
+</div>
+<figcaption>Image 1. Nighttime Light (NTL) in the Mediterranean captured by VIIRS.</figcaption>
+</figure>
+</div>
 </section>
 <section id="introduction-to-viirs-nighttime-light-ntl" class="level2">
 <h2 class="anchored" data-anchor-id="introduction-to-viirs-nighttime-light-ntl">Introduction to VIIRS Nighttime Light (NTL)</h2>
-<section id="war-in-ukraine-2022-and-palestine-2023" class="level3">
-<h3 class="anchored" data-anchor-id="war-in-ukraine-2022-and-palestine-2023">War in Ukraine (2022) and Palestine (2023)</h3>
-<p>Conflict began in Ukraine on Feb 24, 2021.</p>
-<p>Conflict began in Palestine on Oct 7, 2022.</p>
+<p><a href="https://www.earthdata.nasa.gov/data/instruments/viirs">The Visible Infrared Imaging Radiometer Suite (VIIRS)</a> aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnershipp (<a href="https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/suomi-npp" title="Suomi NPP">Suomi NPP</a>) and NOAA Joint Polar Satellite System platforms (NOAA-20 and NOAA-21) is measures visible light radiance from <em>the dark side of Earth</em>, aka, at night! The result are raster images much like the one shown above, in which we can easily visualize human presence on our Planet.</p>
+<p>There are several sources of natural nighttime radiance, such as moon light or snow albedo, however we can adjust for this noise to isolate artificial radiance from streetlights, buildings, and even ships at sea. Once cleaned, VIIRS NTL data can act as a fairly accurate proxy for human activity and development. As shown in Image 2, NTL data is currently being used to track wildfires, natural gas waste flares, and socio-economic activity, such as urban sprawl, energy demand, and demographic movement in wartime conflict areas <a href="https://www.earthdata.nasa.gov/data/projects/black-marble">(NASA’s Black Marble: Data in Action)</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://www.earthdata.nasa.gov/data/projects/black-marble"><img src="https://earthdata.nasa.gov/s3fs-public/2025-11/black-marble-10282025.png?VersionId=eu6sMBHQ6csEsuMD9TaypzP_1s1DVzf7" title="NASA's Black Marble" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+</figure>
+</div>
+<figcaption>Image 2. Use cases of VIIRS NTL across disciplines.</figcaption>
+</figure>
+</div>
+</section>
+<section id="war-in-ukraine-2022-and-palestine-2023" class="level2">
+<h2 class="anchored" data-anchor-id="war-in-ukraine-2022-and-palestine-2023">War in Ukraine (2022) and Palestine (2023)</h2>
+<p>Conflict began in Ukraine on Feb 24, 2022.</p>
+<p>Conflict began in Palestine on Oct 7, 2023.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -260,7 +283,6 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 </div>
 </div>
 <p><em>Commentary</em></p>
-</section>
 </section>
 <section id="causal-relationships-in-a-directed-acyclic-graph-dag" class="level2">
 <h2 class="anchored" data-anchor-id="causal-relationships-in-a-directed-acyclic-graph-dag">Causal Relationships in a Directed Acyclic Graph (DAG)</h2>
@@ -433,9 +455,9 @@ season --&gt; V{VIIRS}
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 52%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -467,6 +489,14 @@ season --&gt; V{VIIRS}
 </tr>
 </tbody>
 </table>
+<section id="interpretation" class="level4">
+<h4 class="anchored" data-anchor-id="interpretation">Interpretation</h4>
+<p>In the case of the Israeli-Palestine war, we accept the null hypothesis that country <em>does not</em> have a significant effect on NTL after October 7th, 2023 (Post-Conflict).</p>
+</section>
+<section id="limitations" class="level4">
+<h4 class="anchored" data-anchor-id="limitations">Limitations</h4>
+<p>Grouping cities together by country discounts the variance in NTL within each city. Given most of attacks in the Israeli-Palestine war have been concetrated in Gaza, there is an evident decrease in NTL within Gaza as shown in Figure 1. If the model accounted for variance between cities, it is likely there is a significant difference between Pre-/Post-Conflict NTL within Gaza.</p>
+</section>
 </section>
 <section id="ukraine-vs-romania" class="level2">
 <h2 class="anchored" data-anchor-id="ukraine-vs-romania">Ukraine vs Romania</h2>
@@ -546,9 +576,9 @@ season --&gt; V{VIIRS}
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 52%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -580,7 +610,14 @@ season --&gt; V{VIIRS}
 </tr>
 </tbody>
 </table>
-<p><em>Interpretation</em></p>
+<section id="interpretation-1" class="level4">
+<h4 class="anchored" data-anchor-id="interpretation-1">Interpretation</h4>
+<p>In the case of the Russia-Ukraine war, we reject the null hypothesis that country <em>does</em> have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).</p>
+</section>
+<section id="limitations-1" class="level4">
+<h4 class="anchored" data-anchor-id="limitations-1">Limitations</h4>
+<p>What are limiations ??</p>
+</section>
 </section>
 <section id="question-2-does-season-have-a-significant-effect-on-ntl-radiance" class="level2">
 <h2 class="anchored" data-anchor-id="question-2-does-season-have-a-significant-effect-on-ntl-radiance">Question 2: Does season have a significant effect on NTL radiance?</h2>
