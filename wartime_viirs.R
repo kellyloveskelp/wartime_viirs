@@ -11,12 +11,15 @@ set_theme(klk_theme())
 ### Palestine vs Egypt
 
 # Set the reference levels
-pal_ntl$Country <- relevel(as.factor(pal_ntl$Country), ref = "Palestine")
+# pal_ntl$Country <- relevel(as.factor(pal_ntl$Country), ref = "Palestine")
 
-pal_ntl$Conflict <- relevel(as.factor(pal_ntl$Conflict), ref = "Pre-Conflict")
+# pal_ntl$Conflict <- relevel(as.factor(pal_ntl$Conflict), ref = "Pre-Conflict")
+
+pal_ntl$Post_Conflict <- as.numeric(pal_ntl$Conflict == "Post-Conflict") # 1
+pal_ntl$Conflict_Country <- as.numeric(pal_ntl$Country == "Palestine") # 1
 
 # Fit regression model
-viirs_pal_lm <- lm(`Average Radiance` ~ Country / Conflict, data = pal_ntl)
+viirs_pal_lm <- lm(`Average Radiance` ~ City + Post_Conflict + Post_Conflict : Conflict_Country, data = pal_ntl)
 pal_summary <- summary(viirs_pal_lm)
 
 ### Ukraine vs Romania
@@ -27,7 +30,7 @@ ukr_ntl$Country <- relevel(as.factor(ukr_ntl$Country), ref = "Ukraine")
 ukr_ntl$Conflict <- relevel(as.factor(ukr_ntl$Conflict), ref = "Pre-Conflict")
 
 # Fit regression model
-viirs_ukr_lm <- lm(`Average Radiance` ~ Country / Conflict, data = ukr_ntl)
+viirs_ukr_lm <- lm(`Average Radiance` ~ City + Country : Conflict, data = ukr_ntl)
 summary(viirs_ukr_lm)
 
 ## **Question:** Does season have a significant effect on the relationship between VIIRS NTL and wartime conflict?

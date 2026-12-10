@@ -191,7 +191,7 @@ Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights"><img src="https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights.png" title="NASA EarthData NTL" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+<p><a href="https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights"><img src="https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/90000/90008/europe_vir_2016.jpg" title="NASA EarthData NTL" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
 </figure>
 </div>
 <figcaption>Image 1. Nighttime Light (NTL) in the Mediterranean captured by VIIRS.</figcaption>
@@ -491,7 +491,7 @@ season --&gt; V{VIIRS}
 </table>
 <section id="interpretation" class="level4">
 <h4 class="anchored" data-anchor-id="interpretation">Interpretation</h4>
-<p>In the case of the Israeli-Palestine war, we accept the null hypothesis that country <em>does not</em> have a significant effect on NTL after October 7th, 2023 (Post-Conflict).</p>
+<p>In the case of the Israeli-Palestine war, we <strong>accept</strong> the null hypothesis that country <em>does not</em> have a significant effect on NTL after October 7th, 2023 (Post-Conflict).</p>
 </section>
 <section id="limitations" class="level4">
 <h4 class="anchored" data-anchor-id="limitations">Limitations</h4>
@@ -612,15 +612,16 @@ season --&gt; V{VIIRS}
 </table>
 <section id="interpretation-1" class="level4">
 <h4 class="anchored" data-anchor-id="interpretation-1">Interpretation</h4>
-<p>In the case of the Russia-Ukraine war, we reject the null hypothesis that country <em>does</em> have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).</p>
+<p>In the case of the Russia-Ukraine war, we <strong>reject</strong> the null hypothesis and conclude that country <em>does</em> have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).</p>
 </section>
 <section id="limitations-1" class="level4">
 <h4 class="anchored" data-anchor-id="limitations-1">Limitations</h4>
 <p>What are limiations ??</p>
 </section>
 </section>
-<section id="question-2-does-season-have-a-significant-effect-on-ntl-radiance" class="level2">
-<h2 class="anchored" data-anchor-id="question-2-does-season-have-a-significant-effect-on-ntl-radiance">Question 2: Does season have a significant effect on NTL radiance?</h2>
+<section id="question-2-does-including-season-have-a-significant-effect-on-our-model" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-does-including-season-have-a-significant-effect-on-our-model">Question 2: Does including season have a significant effect on our model?</h2>
+<p>First, we test the following hypothesis.</p>
 <p><strong>Null Hypothesis:</strong> Season has <strong>no</strong> effect on NTL.</p>
 <p><strong>Alternative Hypothesis:</strong> Season has an effect on NTL.</p>
 <p><span class="math display">\[\begin{aligned}
@@ -629,6 +630,7 @@ season --&gt; V{VIIRS}
 <p><span class="math inline">\(\text{Country} = 1, \text{ if Egypt, otherwise }0.\)</span></p>
 <p><span class="math inline">\(\text{Season} = 1, \text{ if Winter, otherwise }0.\)</span></p>
 <p><span class="math inline">\(\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.\)</span></p>
+<p>Then, we run an ANOVA test to compare our models with and without season included.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -875,7 +877,7 @@ season --&gt; V{VIIRS}
 </table>
 </div>
 </div>
-<p>Given the difference between Summer and Winter NTL radiance is insignificant (p &gt; 0.05), and the F-statistic is much less than 1, we accept the null hypothesis and conclude seasonality does not have an effect on the model that is worth including in our analysis.</p>
+<p>Given the difference between Summer and Winter NTL radiance is insignificant (p &gt; 0.05), and the F-statistic is much less than 1, we <strong>accept</strong> the null hypothesis and conclude seasonality does not have an effect on the regression model that is worth including in our analysis.</p>
 </section>
 <section id="final-visualizations" class="level2">
 <h2 class="anchored" data-anchor-id="final-visualizations">Final Visualizations</h2>

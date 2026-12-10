@@ -379,3 +379,17 @@ ggplot(
     caption = "Figure 10."
   )
 ```
+
+
+Coefficients:
+                               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                     28.4474     2.1600  13.170  < 2e-16 ***
+CityCairo                       50.3182     2.6455  19.020  < 2e-16 ***
+CityGhazzah                    -10.4652     3.0547  -3.426 0.000811 ***
+CityHebron                      25.7674     3.0547   8.435  4.3e-14 ***
+CityIsmailia                    34.2511     2.6455  12.947  < 2e-16 ***
+CityNabulus                     36.9192     3.0547  12.086  < 2e-16 ***
+Post_Conflict                   -0.8271     2.1600  -0.383 0.702377    ## Egypt pre/post
+Post_Conflict:Conflict_Country  -7.1313     3.0547  -2.334 0.021034 *  ## Palestine pre/post 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
