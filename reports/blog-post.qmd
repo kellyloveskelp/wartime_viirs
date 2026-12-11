@@ -29,7 +29,7 @@ set_theme(klk_theme())
 
 ## Introduction to VIIRS Nighttime Light (NTL)
 
-[The Visible Infrared Imaging Radiometer Suite (VIIRS)](https://www.earthdata.nasa.gov/data/instruments/viirs) aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnershipp ([Suomi NPP](https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/suomi-npp "Suomi NPP")) and NOAA Joint Polar Satellite System platforms (NOAA-20 and NOAA-21) is measures visible light radiance from *the dark side of Earth*, aka, at night! The result are raster images much like the one shown above, in which we can easily visualize human presence on our Planet. 
+[The Visible Infrared Imaging Radiometer Suite (VIIRS)](https://www.earthdata.nasa.gov/data/instruments/viirs) aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnershipp ([Suomi NPP](https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/suomi-npp "Suomi NPP")) and NOAA Joint Polar Satellite System platforms (NOAA-20 and NOAA-21) is measures visible light radiance from *the dark side of Earth*, aka, at night! The result are raster images much like the one shown above, in which we can easily visualize human presence on our Planet.
 
 There are several sources of natural nighttime radiance, such as moonlight or snow albedo, however we can adjust for this noise and isolate for artificial radiance from streetlights, buildings, and even ships at sea. Once cleaned, VIIRS NTL data can act as a fairly accurate proxy for human activity and development. As shown in Image 2, NTL data is currently being used to track wildfires, natural gas waste flares, and socio-economic activity, such as urban sprawl, energy demand, and demographic movement in wartime conflict areas [(NASA's Black Marble: Data in Action)](https://www.earthdata.nasa.gov/data/projects/black-marble).
 
@@ -135,7 +135,7 @@ The casual relationships will be accounted for via a **multivariate, categorical
 - [ ] Model estimates are presented with appropriate uncertainty
 - [ ] A hypothesis is tested and the evidence is interpreted
 
-## Question 1: Is there a difference in NTL radiance between countries before and after wartime conflict?
+## Question: Is there a difference in NTL radiance between countries before and after wartime conflict?
 
 **Null Hypothesis:** Country has **no** effect on NTL Post-Conflict.
 
@@ -150,7 +150,7 @@ $\text{Conflict} = 1, \text{ if Post-Conflict, otherwise }0.$
 $\text{Country} = 1, \text{ if Egypt or Romania, otherwise }0.$
 
 | Category | Estimate Parameters |
-|------------------------------------|------------------------------------|
+|----|----|
 | Pre-Conflict, Reference Country (Intercept) | $\beta_0$ |
 | Pre-Conflict, Control Country | $\beta_0 + \beta_2$ |
 | Post-Conflict, Reference Country | $\beta_0 + \beta_1$ |
@@ -168,7 +168,7 @@ tidy(viirs_pal_lm, conf.int = TRUE) |>
 ```
 
 | Term | Parameter | Estimate Meaning |
-|------------------|------------------|-------------------------------------|
+|-------------------|-------------------|----------------------------------|
 | (Intercept) | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
 | CountryEgypt | $\beta_1$ | Expected difference in NTL between Palestine and Egypt Pre-Conflict |
 | CountryPalestine:ConflictPost-Conflict | $\beta_2$ | Expected difference in NTL in Palestine Pre- to Post-Conflict |
@@ -194,7 +194,7 @@ tidy(viirs_ukr_lm, conf.int = TRUE) |>
 ```
 
 | Term | Parameter | Estimate Meaning |
-|------------------|------------------|-------------------------------------|
+|----|----|----|
 | (Intercept) | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
 | CountryRomania | $\beta_1$ | Expected difference in NTL between Ukraine and Romania Pre-Conflict |
 | CountryUkraine:ConflictPost-Conflict | $\beta_2$ | Expected difference in NTL in Ukraine Pre- to Post-Conflict |
@@ -207,58 +207,6 @@ In the case of the Russia-Ukraine war, we **reject** the null hypothesis and con
 #### Limitations
 
 What are limiations ??
-
-## Question 2: Does including season have a significant effect on our model?
-
-First, we test the following hypothesis.
-
-**Null Hypothesis:** Season has **no** effect on NTL.
-
-**Alternative Hypothesis:** Season has an effect on NTL.
-
-$$\begin{aligned}
-\text{VIIRS NTL} = \beta_0 &+ + \beta_2 \text{Country} + \beta_3 \text{Season} +\beta_3 \text{Conflict} + \beta_4 \text{Conflict} \times \text{Country} + \varepsilon
-\end{aligned}$$
-
-$\text{Country} = 1, \text{ if Egypt, otherwise }0.$
-
-$\text{Season} = 1, \text{ if Winter, otherwise }0.$
-
-$\text{Conflict} = 1, \text{ if Pre-Conflict, otherwise }0.$
-
-Then, we run an ANOVA test to compare our models with and without season included.
-
-```{r}
-tidy(seasonal_pal_lm, conf.int = TRUE) |> 
-  kable(
-    digits = 4,
-    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value", "Low-CI", "High-CI"),
-    caption = "Figure 5. Multivariate Regression of NTL in Palestine and Egypt accounting for Seasonality"
-  )
-
-  kable(pal_anova,
-    digits = 4,
-    caption = "Figure 6. ANOVA Test on Seasonal Significance in Palestine and Egypt"
-    )
-```
-
-```{r}
-tidy(seasonal_ukr_lm, conf.int = TRUE) |> 
-  kable(
-    digits = 4,
-    col.names = c("Term", "Estimate", "Std. Error", "t-statistic", "p-value", "Low-CI", "High-CI"),
-    caption = "Figure 7. Multivariate Regression of NTL in Ukraine and Romania accounting for Seasonality"
-  )
-
-kable(ukr_anova,
-    digits = 3,
-    caption = "Figure 8. ANOVA Test on Seasonal Significance in Ukraine and Romania"
-    )
-```
-
-Given the difference between Summer and Winter NTL radiance is insignificant (p \> 0.05), and the F-statistic is much less than 1, we **accept** the null hypothesis and conclude seasonality does not have an effect on the regression model that is worth including in our analysis.
-
-## Final Visualizations
 
 ```{r}
 # Assign betas to plot
@@ -380,16 +328,5 @@ ggplot(
   )
 ```
 
-
-Coefficients:
-                               Estimate Std. Error t value Pr(>|t|)    
-(Intercept)                     28.4474     2.1600  13.170  < 2e-16 ***
-CityCairo                       50.3182     2.6455  19.020  < 2e-16 ***
-CityGhazzah                    -10.4652     3.0547  -3.426 0.000811 ***
-CityHebron                      25.7674     3.0547   8.435  4.3e-14 ***
-CityIsmailia                    34.2511     2.6455  12.947  < 2e-16 ***
-CityNabulus                     36.9192     3.0547  12.086  < 2e-16 ***
-Post_Conflict                   -0.8271     2.1600  -0.383 0.702377    ## Egypt pre/post
-Post_Conflict:Conflict_Country  -7.1313     3.0547  -2.334 0.021034 *  ## Palestine pre/post 
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Coefficients: Estimate Std. Error t value Pr(\>\|t\|)\
+(Intercept) 28.4474 2.1600 13.170 \< 2e-16 ***CityCairo 50.3182 2.6455 19.020 \< 2e-16*** CityGhazzah -10.4652 3.0547 -3.426 0.000811 ***CityHebron 25.7674 3.0547 8.435 4.3e-14*** CityIsmailia 34.2511 2.6455 12.947 \< 2e-16 ***CityNabulus 36.9192 3.0547 12.086 \< 2e-16*** Post_Conflict -0.8271 2.1600 -0.383 0.702377 \## Egypt pre/post Post_Conflict:Conflict_Country -7.1313 3.0547 -2.334 0.021034 \* \## Palestine pre/post --- Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
