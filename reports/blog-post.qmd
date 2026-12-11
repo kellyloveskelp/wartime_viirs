@@ -137,24 +137,21 @@ The casual relationships will be accounted for via a **multivariate, categorical
 
 ## Question: Is there a difference in NTL radiance between countries before and after wartime conflict?
 
-**Null Hypothesis:** Country has **no** effect on NTL Post-Conflict.
+**Null Hypothesis:** Conflict-Country radiance changed the same amount as non-Conflict Country radiance Pre- to Post-Conflict.\$\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} = 0)\$
 
-**Alternative Hypothesis:** Country has an effect on NTL Post-Conflict.
+**Alternative Hypothesis:** Conflict-Country radiance and non-Conflict Country radiance changed different amounts Pre- to Post-Conflict.\$\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)\$
 
-$$\begin{aligned}
-\text{VIIRS NTL(Rad)} = \beta_0 &+ \beta_1 \text{Conflict} + \beta_2 \text{Country} + \beta_3 \text{Conflict} \times \text{Country} + \varepsilon
-\end{aligned}$$
+To test my null hypothesis, I am going to run a multivariate, interactive, nested linear model commonly known as a difference-in-differences (DiD) test.
 
-$\text{Conflict} = 1, \text{ if Post-Conflict, otherwise }0.$
+![DiD visual from Dr. Dataman on Medium.](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*O-ZKgw_m-IUbuIalimgxkw.png)
 
-$\text{Country} = 1, \text{ if Egypt or Romania, otherwise }0.$
+$$
+\begin{equation}\begin{aligned}Y = \beta_0 &+ \beta_1 \text{Cairo} + \beta_2 \text{Gaza} + \beta_3 \text{Hebron} + \beta_4 \text{Ismailia} + \beta_5 \text{Nablus} \\&+ \beta_6 \text{Post-Conflict} + \beta_7 (\text{Post-Conflict} \times \text{Conflict-Country}) + \varepsilon\end{aligned}\end{equation}
+$$
 
-| Category | Estimate Parameters |
-|----|----|
-| Pre-Conflict, Reference Country (Intercept) | $\beta_0$ |
-| Pre-Conflict, Control Country | $\beta_0 + \beta_2$ |
-| Post-Conflict, Reference Country | $\beta_0 + \beta_1$ |
-| Post-Conflict, Control Country | $\beta_0 + \beta_1 + \beta_2 + \beta_3$ |
+$\text{Post-Conflict} = 1, \text{ if after war start date, otherwise }0.$
+
+$\text{Conflict-Country} = 1, \text{ if Palestine, otherwise }0.$
 
 ## Palestine vs Egypt
 
@@ -168,15 +165,19 @@ tidy(viirs_pal_lm, conf.int = TRUE) |>
 ```
 
 | Term | Parameter | Estimate Meaning |
-|-------------------|-------------------|----------------------------------|
-| (Intercept) | $\beta_0$ | Expected NTL in Palestine Pre-Conflict |
-| CountryEgypt | $\beta_1$ | Expected difference in NTL between Palestine and Egypt Pre-Conflict |
-| CountryPalestine:ConflictPost-Conflict | $\beta_2$ | Expected difference in NTL in Palestine Pre- to Post-Conflict |
-| CountryEgypt:ConflictPost-Conflict | $\beta_3$ | Expected difference in NTL between Palestine and Egypt Post-Conflict |
+|----------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| (Intercept) | $\beta_0$ | Expected NTL in Alexandria, Egypt (reference level) Pre-Conflict |
+| City "Dummy" Variables | $\beta_1 - \beta_5$ | Expected difference in NTL between cities |
+| Post-Conflict | $\beta_6$ | Expected difference in NTL in Egypt Pre- to Po\_\_st-Conflict |
+| Post_Conflict:Conflict_Country | $\beta_7$ | Expected difference in NTL between Palestine and Egypt Post-Conflict |
 
 #### Interpretation
 
-In the case of the Israeli-Palestine war, we **accept** the null hypothesis that country *does not* have a significant effect on NTL after October 7th, 2023 (Post-Conflict).
+$$
+\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)!
+$$
+
+In the case of the Israeli-Palestinian war, we reject the null hypothesis and conclude that radiance in Palestine and Egypt changed by different amounts after October 7th, 2023 (Post-Conflict).
 
 #### Limitations
 
@@ -194,15 +195,19 @@ tidy(viirs_ukr_lm, conf.int = TRUE) |>
 ```
 
 | Term | Parameter | Estimate Meaning |
-|----|----|----|
-| (Intercept) | $\beta_0$ | Expected NTL in Ukraine Pre-Conflict |
-| CountryRomania | $\beta_1$ | Expected difference in NTL between Ukraine and Romania Pre-Conflict |
-| CountryUkraine:ConflictPost-Conflict | $\beta_2$ | Expected difference in NTL in Ukraine Pre- to Post-Conflict |
-| CountryRomania:ConflictPost-Conflict | $\beta_3$ | Expected difference in NTL between Ukraine and Romania Post-Conflict |
+|----------------------------------|--------------------------------------------|---------------------------------------------------------|
+| (Intercept) | $\beta_0$ | Expected NTL in Romania (reference level) Pre-Conflict |
+| City "Dummy" Variables | $\beta_1 - \beta_5$ | Expected difference in NTL between cities |
+| Post-Conflict | $\beta_6$ | Expected difference in NTL in Romania Pre- to Post-Conflict |
+| Post_Conflict:Conflict_Country | $\beta_7$ | Expected difference in NTL between Ukraine and Romania Post-Conflict |
 
 #### Interpretation
 
-In the case of the Russia-Ukraine war, we **reject** the null hypothesis and conclude that country *does* have a significant effect on NTL after Feburary 24th, 2022 (Post-Conflict).
+$$
+\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)!
+$$
+
+In the case of the Israeli-Palestinian war, we reject the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after October 7th, 2023 (Post-Conflict).
 
 #### Limitations
 
