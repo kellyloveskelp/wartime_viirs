@@ -173,10 +173,6 @@ $$
 
 In the case of the Israeli-Palestinian war, we reject the null hypothesis and conclude that radiance in Palestine and Egypt changed by different amounts after October 7th, 2023 (Post-Conflict).
 
-#### Limitations
-
-Grouping cities together by country discounts the variance in NTL within each city. Given most of attacks in the Israeli-Palestine war have been concetrated in Gaza, there is an evident decrease in NTL within Gaza as shown in Figure 1. If the model accounted for variance between cities, it is likely there is a significant difference between Pre-/Post-Conflict NTL within Gaza.
-
 ## Ukraine vs Romania
 
 $$
@@ -211,9 +207,13 @@ $$
 
 In the case of the Russo-Ukrainian war, we **reject** the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after Feburary 24th (Post-Conflict).
 
-#### Limitations
+#### Limitations of the Model
 
-What are limiations ??
+**Grouping cities together by country** discounts the variance in NTL within each city. For instance, given most of attacks in the Israeli-Palestine war have been concetrated in Gaza, there is an evident decrease in NTL within Gaza as shown in Figure 1. If the hypothesis tested for variance between cities, it is likely the model would return a much more significant difference between Pre-/Post-Conflict NTL within Gaza, and less significant within other cities.
+
+**Seasonal effect on NTL** is not accounted for in the model, although there is most likely less NTL in the summer than there is in the winter, due to differences in the amount of day-light.
+
+**Size, scale, and precedence in cities** is not accounted for in the model, although this varies widely between sample cities. I included various cities in my analysis to attempt to account for infrastucture differences, however, the results of the model have very different implications depending on what city is the reference level.
 
 ```{r}
 # Assign betas to plot
