@@ -217,23 +217,14 @@ What are limiations ??
 
 ```{r}
 # Assign betas to plot
-cities <- tibble(
-  Country = rep(c("Egypt", "Palestine"), each = 3),
-  City    = c("Alexandria", "Cairo", "Ismailia", "Ghazzah", "Hebron", "Nabulus"))
+betas <- coef(viirs_pal_lm)
 
-pal_grid <- expand_grid(
-  Conflict = c("Pre-Conflict", "Post-Conflict"),
-  cities
-) |>
-  mutate(Post_Conflict    = as.numeric(Conflict == "Post-Conflict"),
-         Conflict_Country = as.numeric(Country == "Palestine"))
+egypt_city <- mean(c(0, betas["CityCairo"], betas["CityIsmailia"]))
+palestine_city <- mean(c(betas["CityGhazzah"], betas["CityHebron"], betas["CityNabulus"]))
 
-pal_pred <- pal_grid |>
-  mutate(`Average Radiance` = predict(viirs_pal_lm, newdata = pal_grid))
-
-n <- nrow(cities)
-beta_6 <- pal_pred$`Average Radiance`[1 + n] - pal_pred$`Average Radiance`[1]            # Egypt change
-beta_7 <- (pal_pred$`Average Radiance`[4 + n] - pal_pred$`Average Radiance`[4])
+# Post-conflict levels
+egypt_post <- betas["(Intercept)"] + egypt_city + betas["Post_Conflict"]
+pal_post <- betas["(Intercept)"] + palestine_city + betas["Post_Conflict"] + betas["Post_Conflict:Conflict_Country"]
 
 ggplot(
   pal_ntl,
@@ -246,14 +237,14 @@ ggplot(
   geom_boxplot() +
   scale_color_manual(values = pal_colors) +
   geom_texthline(
-    yintercept = beta_6,
+    yintercept = egypt_post,
     label = "Egypt Post-Conflict",
     color = "#333333",
     size = 4,
     linetype = 'dashed',
     hjust = 0) +
   geom_texthline(
-    yintercept = beta_7,
+    yintercept = pal_post,
     label = "Palestine Post-Conflict",
     color = "#333333",
     size = 4,
