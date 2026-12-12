@@ -209,7 +209,7 @@ $$
 \beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)!
 $$
 
-In the case of the Russo-Ukrainian war, we reject the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after Feburary 24th (Post-Conflict).
+In the case of the Russo-Ukrainian war, we **reject** the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after Feburary 24th (Post-Conflict).
 
 #### Limitations
 
@@ -260,17 +260,16 @@ ggplot(
 
 ```{r}
 # Assign betas to plot
-ukr_grid <- expand_grid(
-  Country = c("Ukraine", "Romania"),
-  Conflict = c("Pre-Conflict", "Post-Conflict")
-)
-ukr_pred <- ukr_grid |>
-  mutate(`Average Radiance` = predict(viirs_ukr_lm, newdata = ukr_grid))
+betas <- coef(viirs_ukr_lm)
 
-pre_ref <- ukr_pred$`Average Radiance`[1]
-pre_control <- ukr_pred$`Average Radiance`[3]
-post_ref <- ukr_pred$`Average Radiance`[2]
-post_control <- ukr_pred$`Average Radiance`[4]
+# Average city effect per country (Bucharest = 0, the reference)
+rom_city <- mean(c(0, betas["CityCluj-Napoca"], betas["CityIasi"]))
+ukr_city <- mean(c(betas["CityKharkiv"], betas["CityKiev"], betas["CityOdesa"]))
+
+# Post-conflict levels
+rom_post <- betas["(Intercept)"] + rom_city + betas["Post_Conflict"]
+ukr_post <- betas["(Intercept)"] + ukr_city + betas["Post_Conflict"] + betas["Post_Conflict:Conflict_Country"]
+
 
 ggplot(
   ukr_ntl,
@@ -283,28 +282,14 @@ ggplot(
   geom_boxplot() +
   scale_color_manual(values = ukr_colors) +
   geom_texthline(
-    yintercept = pre_ref,
-    label = "Ukraine Pre-Conflict",
-    color = "#333333",
-    size = 4,
-    linetype = 'dashed',
-    hjust = 1) +
-  geom_texthline(
-    yintercept = pre_control,
-    label = "Romania Pre-Conflict",
-    color = "#333333",
-    size = 4,
-    linetype = 'dashed',
-    hjust = 1) +
-  geom_texthline(
-    yintercept = post_ref,
+    yintercept = rom_post,
     label = "Ukraine Post-Conflict",
     size = 4,
     color = "#333333",
     linetype = 'dashed',
     hjust = 1) +
   geom_texthline(
-    yintercept = post_control,
+    yintercept = ukr_post,
     label = "Romania Post-Conflict",
     color = "#333333",
     size = 4,
@@ -317,3 +302,8 @@ ggplot(
     caption = "Figure 10."
   )
 ```
+
+### References
+
+1. [Chapter 11: Difference in Differences (DiD), Modern Causal Inference: Methods and Applications, Dr. Dataman](https://medium.com/causal-inference-methods-models-and-applications/difference-in-differences-did-160a6387fded)
+2. 
