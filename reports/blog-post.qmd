@@ -56,7 +56,7 @@ ggplot(
     color = "black",
     linetype = 'dashed') +
   labs(
-    title = "Nightime Light (NTL) in Ukraine and Romania",
+    title = "Nightime Light (NTL) in \nUkraine and Romania",
     y = "Monthly Average Radiance",
     x = NULL,
     caption = "Figure 1."
@@ -79,14 +79,13 @@ ggplot(
     color = "black",
     linetype = 'dashed') +
   labs(
-    title = "Nightime Light (NTL) in Palestine and Egypt",
+    title = "Nightime Light (NTL) in \nPalestine and Egypt",
     y = "Monthly Average Radiance",
     x = NULL,
     caption = "Figure 2."
   )
 ```
 
-*Commentary*
 
 ## Causal Relationships in a Directed Acyclic Graph (DAG)
 
@@ -119,14 +118,16 @@ season --> V{VIIRS}
 
 - Conflict –\> Infra. \<- City: **Collider**. Will not be included in the model. Analyzing multiple cities of varying sizes accounts for the differences in infrastructure via a **cofounding** variable.
 
-The casual relationships will be accounted for via a **multivariate, categorical regression model**
-
 ## Question: Is there a difference in NTL radiance between countries before and after wartime conflict?
 
-**Null Hypothesis:** Conflict-Country radiance changed the same amount as non-Conflict Country radiance Pre- to Post-Conflict.\$\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} = 0)\$
-
-**Alternative Hypothesis:** Conflict-Country radiance and non-Conflict Country radiance changed different amounts Pre- to Post-Conflict.\$\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)\$
-
+**Null Hypothesis:** Conflict-Country radiance changed the same amount as non-Conflict Country radiance Pre- to Post-Conflict. 
+$$
+\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} = 0)
+$$
+**Alternative Hypothesis:** Conflict-Country radiance and non-Conflict Country radiance changed different amounts Pre- to Post-Conflict.
+$$
+\beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)
+$$
 To test my null hypothesis, I am going to run a multivariate, interactive, nested linear model commonly known as a difference-in-differences (DiD) test.
 
 ![DiD visual from Dr. Dataman on Medium.](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*O-ZKgw_m-IUbuIalimgxkw.png)
@@ -163,7 +164,7 @@ $$
 \beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)!
 $$
 
-In the case of the Israeli-Palestinian war, we **reject** the null hypothesis and conclude that radiance in Palestine and Egypt changed by different amounts after October 7th, 2023 (Post-Conflict).
+In the case of the Israeli-Palestinian war, we **reject** the null hypothesis and conclude that radiance in Palestine is 7.1313 *less* than Israel after October 7th, 2023 (Post-Conflict). If we were to run this model many more times, 95% of the time the estimate would fall between -13.1722	and -1.0903.
 
 ## Ukraine vs Romania
 
@@ -196,10 +197,10 @@ tidy(viirs_ukr_lm, conf.int = TRUE) |>
 $$
 \beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)!
 $$
-In the case of the Russo-Ukrainian war, we **reject** the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after Feburary 24th (Post-Conflict). 
+In the case of the Russo-Ukrainian war, we **reject** the null hypothesis and conclude that radiance in Ukraine is 11.604 less than Romania after Feburary 24th (Post-Conflict). If we were to run this model many more times, 95% of the time the estimate would fall between -16.049 and -7.158.
 
 #### Limitations of the Model
-5
+
 **Grouping cities together by country** discounts the variance in NTL within each city. For instance, given most of attacks in the Israeli-Palestine war have been concetrated in Gaza, there is an evident decrease in NTL within Gaza as shown in Figure 1. If the hypothesis tested for variance between cities, it is likely the model would return a much more significant difference between Pre-/Post-Conflict NTL within Gaza, and less significant within other cities.
 
 **Seasonal effect on NTL** is not accounted for in the model, although there is most likely less NTL in the summer than there is in the winter, due to differences in the amount of day-light. If season was included in the model, I would expect that city radiance during winter months is on greater on average than during summer months.
