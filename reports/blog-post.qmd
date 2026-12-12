@@ -19,12 +19,6 @@ source('wartime_viirs.R')
 set_theme(klk_theme())
 ```
 
-### Question and data (15%)
-
-- [ ] The blog post provides context and background for the question
-- [ ] The data are explained using text and figures
-- [ ] The theorized causal relationships are described with a DAG
-
 [![Image 1. Nighttime Light (NTL) in the Mediterranean captured by VIIRS.](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/90000/90008/europe_vir_2016.jpg "NASA EarthData NTL"){fig-align="center"}](https://www.earthdata.nasa.gov/topics/human-dimensions/nighttime-lights)
 
 ## Introduction to VIIRS Nighttime Light (NTL)
@@ -185,6 +179,14 @@ Grouping cities together by country discounts the variance in NTL within each ci
 
 ## Ukraine vs Romania
 
+$$
+\begin{equation}\begin{aligned}Y = \beta_0 &+ \beta_1 \text{Cluj-Napoca} + \beta_2 \text{Iasi} + \beta_3 \text{Kharkiv} + \beta_4 \text{Kyiv} + \beta_5 \text{Odesa} \\&+ \beta_6 \text{Post-Conflict} + \beta_7 (\text{Post-Conflict} \times \text{Conflict-Country}) + \varepsilon\end{aligned}\end{equation}
+$$
+
+$\text{Post-Conflict} = 1, \text{ if after war start date, otherwise }0.$
+
+$\text{Conflict-Country} = 1, \text{ if Ukraine, otherwise }0.$
+
 ```{r}
 tidy(viirs_ukr_lm, conf.int = TRUE) |> 
   kable(
@@ -196,7 +198,7 @@ tidy(viirs_ukr_lm, conf.int = TRUE) |>
 
 | Term | Parameter | Estimate Meaning |
 |----------------------------------|--------------------------------------------|---------------------------------------------------------|
-| (Intercept) | $\beta_0$ | Expected NTL in Romania (reference level) Pre-Conflict |
+| (Intercept) | $\beta_0$ | Expected NTL in Cluj-Napoca, Romania (reference level) Pre-Conflict |
 | City "Dummy" Variables | $\beta_1 - \beta_5$ | Expected difference in NTL between cities |
 | Post-Conflict | $\beta_6$ | Expected difference in NTL in Romania Pre- to Post-Conflict |
 | Post_Conflict:Conflict_Country | $\beta_7$ | Expected difference in NTL between Ukraine and Romania Post-Conflict |
@@ -207,7 +209,7 @@ $$
 \beta_7 (\text{Post-Conflict} \times \text{Conflict-Country} ≠ 0)!
 $$
 
-In the case of the Israeli-Palestinian war, we reject the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after October 7th, 2023 (Post-Conflict).
+In the case of the Russo-Ukrainian war, we reject the null hypothesis and conclude that radiance in Ukraine and Romania changed by different amounts after Feburary 24th (Post-Conflict).
 
 #### Limitations
 
@@ -215,17 +217,23 @@ What are limiations ??
 
 ```{r}
 # Assign betas to plot
+cities <- tibble(
+  Country = rep(c("Egypt", "Palestine"), each = 3),
+  City    = c("Alexandria", "Cairo", "Ismailia", "Ghazzah", "Hebron", "Nabulus"))
+
 pal_grid <- expand_grid(
-  Country = c("Palestine", "Egypt"),
-  Conflict = c("Pre-Conflict", "Post-Conflict")
-)
+  Conflict = c("Pre-Conflict", "Post-Conflict"),
+  cities
+) |>
+  mutate(Post_Conflict    = as.numeric(Conflict == "Post-Conflict"),
+         Conflict_Country = as.numeric(Country == "Palestine"))
+
 pal_pred <- pal_grid |>
   mutate(`Average Radiance` = predict(viirs_pal_lm, newdata = pal_grid))
 
-pre_ref <- pal_pred$`Average Radiance`[1]
-pre_control <- pal_pred$`Average Radiance`[3]
-post_ref <- pal_pred$`Average Radiance`[2]
-post_control <- pal_pred$`Average Radiance`[4]
+n <- nrow(cities)
+beta_6 <- pal_pred$`Average Radiance`[1 + n] - pal_pred$`Average Radiance`[1]            # Egypt change
+beta_7 <- (pal_pred$`Average Radiance`[4 + n] - pal_pred$`Average Radiance`[4])
 
 ggplot(
   pal_ntl,
@@ -238,29 +246,15 @@ ggplot(
   geom_boxplot() +
   scale_color_manual(values = pal_colors) +
   geom_texthline(
-    yintercept = pre_ref,
-    label = "Palestine Pre-Conflict",
-    color = "#333333",
-    size = 4,
-    linetype = 'dashed',
-    hjust = 0) +
-  geom_texthline(
-    yintercept = pre_control,
-    label = "Egypt Pre-Conflict",
-    color = "#333333",
-    size = 4,
-    linetype = 'dashed',
-    hjust = 0) +
-  geom_texthline(
-    yintercept = post_ref,
-    label = "Palestine Post-Conflict",
-    size = 4,
-    color = "#333333",
-    linetype = 'dashed',
-    hjust = 0) +
-  geom_texthline(
-    yintercept = post_control,
+    yintercept = beta_6,
     label = "Egypt Post-Conflict",
+    color = "#333333",
+    size = 4,
+    linetype = 'dashed',
+    hjust = 0) +
+  geom_texthline(
+    yintercept = beta_7,
+    label = "Palestine Post-Conflict",
     color = "#333333",
     size = 4,
     linetype = 'dashed',
@@ -332,6 +326,3 @@ ggplot(
     caption = "Figure 10."
   )
 ```
-
-Coefficients: Estimate Std. Error t value Pr(\>\|t\|)\
-(Intercept) 28.4474 2.1600 13.170 \< 2e-16 ***CityCairo 50.3182 2.6455 19.020 \< 2e-16*** CityGhazzah -10.4652 3.0547 -3.426 0.000811 ***CityHebron 25.7674 3.0547 8.435 4.3e-14*** CityIsmailia 34.2511 2.6455 12.947 \< 2e-16 ***CityNabulus 36.9192 3.0547 12.086 \< 2e-16*** Post_Conflict -0.8271 2.1600 -0.383 0.702377 \## Egypt pre/post Post_Conflict:Conflict_Country -7.1313 3.0547 -2.334 0.021034 \* \## Palestine pre/post --- Signif. codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
